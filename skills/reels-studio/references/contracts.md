@@ -39,7 +39,7 @@ work/<slug>/
 ```json
 {
   "slug": "linkhr-ru-01",
-  "style": "A",                       // "A" 3D Keyword | "B" iOS Keynote | "C" Keynote 3D | "D" 3D Keyword Talking Head = style A over footage (needs footage) | "E" Data News | "F" Kinetic Talking Head (needs footage; hard cuts, two framings, kinetic stacks) | "G" Editorial Selfie (needs footage; phone selfie one take, editorial caption stacks with emphasis treatments, front-loaded inserts) — chosen from assets/previews
+  "style": "A",                       // "A" 3D Keyword | "B" iOS Keynote | "C" Keynote 3D | "D" 3D Keyword Talking Head = style A over footage (needs footage) | "E" Data News | "F" Kinetic Talking Head (needs footage; hard cuts, two framings, kinetic stacks) | "G" Editorial Selfie (needs footage; phone selfie one take, editorial caption stacks with emphasis treatments, front-loaded inserts) | "H" Before/After Edit (needs light footage; kinetic triple stacks, white price / UI-demo / list pages) | "I" Red Product Demo (screens required, footage optional; crimson grid page, real UI, big single words) — chosen from assets/previews
   "mode": "faceless",                 // "faceless" | "hook_cta" | "head_overlay"
   "lang": "ru",                       // "ru" | "uz" | "kk" — asked FIRST, before style
   "target_sec": 45,
@@ -59,9 +59,10 @@ work/<slug>/
   "audio_profile": "energetic",             // "energetic" (default, all styles: audible music + SFX) | "reference" (purist per-style policy, only on request) — audio-policy.md
   "captions": "auto",                       // "auto" (default: literal subtitles over every head|head_overlay scene in talking-head
                                             // reels — hook_cta, head_overlay, style D) | "all" (whole reel) | "off"
-  "captions_y": null,                       // optional caption centre y px (default 1440; style D 1470, F 1328, G 1335), keep inside 1250–1500
+  "captions_y": null,                       // optional caption centre y px (default 1440; style D 1470, F 1328, G 1335, H 800 = BIG baseline, I 1000), keep inside 1250–1500 (H/I: style-defined)
   "captions_highlight": [],                 // style F: extra caption words drawn yellow (numbers are automatic)
-  "emphasis": []                            // style G: optional reel-wide emphasis marks (absolute "at"), same shape as scenes[].emphasis
+  "emphasis": [],                           // styles G / H: optional reel-wide emphasis marks (absolute "at"), same shape as scenes[].emphasis
+  "cta_keyword": null                       // style I: the CTA keyword (e.g. "схема") — drawn orange in the last captions
 }
 ```
 
@@ -101,7 +102,8 @@ Which tokens each style overrides and which stay fixed: `references/branding.md`
       "captions": null,                                     // optional per-scene override of the caption track (true/false)
       "caption_mute": [[0.6, 2.1]],                         // optional scene-local windows without captions (style F: kinetic-stack windows)
       "emphasis": [{"word": "навык", "treat": "bold-yellow", "at": 0.48, "tuck": 0, "lead_align": "left", "join": false}],
-                                                            // style G head scenes: director-marked emphasis words (see "Style G emphasis")
+                                                            // style G head scenes: director-marked emphasis words (see "Style G emphasis");
+                                                            // style H: the BIG word of a stack (see "Style H emphasis")
       "statements": [[0.0, 1.6]],                           // style G: scene-local windows whose phrases render as white M statements
                                                             //   ("statement": true = the whole scene)
       "broll": {"kind": "screen", "url": "https://kolesa.kz/cars/", "query": "car listings", "seconds": 2.0},
@@ -166,6 +168,11 @@ root-level layer (`#rs-captions`, above all scenes) — independent of scene bui
   Sync is only as good as the transcript: forced-language ASR with word timestamps (Scribe v2 or whisper `large-v3`);
   `small`/`base` whisper models are for pipeline tests only.
 - style G: the track is rendered as editorial stacks — see "Style G emphasis" (centre y 1335, no scrim).
+- style H: the track is rendered as kinetic triple stacks — see "Style H emphasis" (BIG baseline y 800, no scrim).
+- style I: 1–2 words / ≤ 16 chars, Inter Tight 500 64 px white lowercase (acronyms keep case), soft shadow, no scrim, no
+  karaoke, hard swaps, centre y 1000; the CTA keyword (`brief.cta_keyword`) in the last three phrases gets
+  `key: <word index>` and renders in the orange CTA gradient; a phrase with `kind: "big"` (director-set, motion ranges)
+  renders as big single words at y 960 (one word per phrase). Rendered by `RSI.captionTrack` inside `await RSI.ready()`.
 
 ## Style G emphasis (editorial caption stacks — `captions.py` style "g" → `RSG.captionTrack`)
 In style G the caption track over head scenes **is** the editorial layer: every phrase is a stack. The director marks
@@ -189,6 +196,19 @@ the emphasis words; everything else is automatic.
   `await RSG.ready()`; per-word reveal on the onset (3 frames + rise), hard swaps, no punctuation, lowercase.
 - Inserts (mint kinetic, generated scene, calligraphy) are `kind: "motion"` scenes built with `RSG.layout.insert*`
   (no caption track on them); head scenes need no scene HTML.
+
+## Style H emphasis (kinetic triple stacks — `captions.py` style "h" → `RSH.captionTrack`)
+Every phrase over head scenes is one triple stack LEAD (typed) / SCRIPT (one accent script word) / BIG (one heavy word +
+square accent period), `style-h.md` §4.
+- Marks: the same `scenes[].emphasis[]` / `brief.emphasis[]` shape as style G; the marked word is the **BIG** word
+  (`treat` is ignored); its `tuck` words become the script's tag ("всего" + "за").
+- Phrase output: `kind: "stack"`, `emph: {i: <BIG index>, script?: <script index>}` (script = the word before BIG when
+  ≥ 2 words precede it). Unmarked phrases → RSH defaults: BIG = last word, SCRIPT = the word before it when the phrase
+  has ≥ 3 words, LEAD = the rest. Phrases ≤ 5 words / ≤ 34 chars; a stack is held ≥ 0.5 s after its BIG lands
+  (`hide − t(BIG) ≥ 0.5 s`); the next stack shows at `hide` (the old one blurs out in 0.15 s).
+- Rendering: `<div id="rs-captions" class="rs-cap-h">` + `RSH.captionTrack(container, {y, phrases}, tl)` inside
+  `await RSH.ready()`. White pages (statementCard / uiDemo / number / list) are `kind: "motion"` scenes with their own
+  stacks and a framed `<video>` of `media/head.mp4` (scene-start offset); no caption track on them.
 
 ## scenes/<id>/brief.json (what a scene-builder or art worker gets)
 `{ "scene": {...one scene...}, "style": "B", "theme_tokens": "$SKILL/assets/style-b/tokens.css", "lib": "$SKILL/assets/style-b/lib.js", "chapter_index": 2, "chapter_count": 4, "assets_dir": "work/<slug>/assets/img", "out": "work/<slug>/scenes/s03/" }`

@@ -35,6 +35,17 @@ Style B
 Talking head
 - [ ] No leftover silences > 0.6 s, no filler words, no jump in audio level at cuts.
 - [ ] Punch-ins alternate; overlays in chest band only; captions one line synced to words (assembler caption track: 1–4 words, lower third y 1250–1500, never over the face).
+Style H (Before/After Edit)
+- [ ] Every stack = LEAD (1–4 small words) / ONE script word (accent colour, ≤ ≈ 12 letters) / ONE BIG word with a square accent period (none on ₸); script overlaps the BIG cap zone; BIG baseline ≈ y 800 on the head.
+- [ ] BIG lands on its onset, stacks held ≥ 0.5 s after it, 0.15 s blur-out swaps; one stack on screen at a time.
+- [ ] White page every 3–6 s, ≥ 4 layouts per 20 s, never two identical white pages back to back; framed video = the speaker's real footage.
+- [ ] Light footage (dark type readable); one accent drives period / crosses / bar / script; no punch-ins, whips or flashes; no edit SFX beyond the light cue map.
+Style I (Red Product Demo)
+- [ ] Big words: squeezed condensed caps, one line, hard cuts on every word (never animated), centre y ≈ 960; never over busy UI.
+- [ ] Small head captions 1–2 words, lowercase white, no box, no coloured words except the orange CTA keyword; handle on page scenes only.
+- [ ] Push-ins scale the UI only (≤ 2.5×), not the page grid; light page ≤ 40 % of page time; no layout twice in a row except `statement`.
+- [ ] Screens are the client's own (materials / broll.py) — no reference creator's UI, covers, handle or CTA keyword.
+- [ ] Sub-heavy beat audible, whooshes only on scene-type cuts, fades out so the CTA keyword lands dry.
 Style G (Editorial Selfie)
 - [ ] Every stack = small lead words + ONE emphasis word (closer may have two); emphasis fitted (≤ 700 px, short words XL), lowercase, no punctuation; interlock tight (lead baseline → emphasis x-top ≈ 6 px), spread/tuck lines hug the emphasis edges.
 - [ ] Treatments match meaning (value yellow · devotion pink glow · reflection serif · warning red · duty white); only glow-pink / glow-yellow glow; ≥ 3 treatments; red ≤ 30 % of stacks.

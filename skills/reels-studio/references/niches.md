@@ -36,27 +36,27 @@ Global exclusions (all niches): alcohol, tobacco/vapes/hookah, gambling/betting,
 
 | slug | niche | styles (ranked) | avoid | accent / accent2 | music |
 |---|---|---|---|---|---|
-| `education` | Образование и подготовка к экзаменам | E › B › D › G | C | `#1D5FD1` / `#F2B705` | 100–110 |
-| `online_school` | Онлайн-школы и курсы | B › C › D | E | `#0F7B83` / `#FFC857` | 104–114 |
-| `food_cafe` | Кафе, рестораны и доставка еды | B › D › C | A, E | `#C8452A` / `#F2C14E` | 96–108 |
-| `bakery` | Кондитерские и пекарни | B › D › C | A, E | `#A0522D` / `#F3D9B1` | 96–106 |
-| `beauty` | Салоны красоты и косметология | D › B › C | E, A | `#B2456E` / `#E9C9B8` | 98–108 |
-| `medicine_dental` | Медицина и стоматология | D › B › E | C | `#0B7A75` / `#9ED8DB` | 95–104 |
+| `education` | Образование и подготовка к экзаменам | E › B › D › G › H › I | C | `#1D5FD1` / `#F2B705` | 100–110 |
+| `online_school` | Онлайн-школы и курсы | B › C › D › H › I | E | `#0F7B83` / `#FFC857` | 104–114 |
+| `food_cafe` | Кафе, рестораны и доставка еды | B › D › C | A, E, H, I | `#C8452A` / `#F2C14E` | 96–108 |
+| `bakery` | Кондитерские и пекарни | B › D › C | A, E, I | `#A0522D` / `#F3D9B1` | 96–106 |
+| `beauty` | Салоны красоты и косметология | D › B › C › H | E, A, I | `#B2456E` / `#E9C9B8` | 98–108 |
+| `medicine_dental` | Медицина и стоматология | D › B › E | C, I | `#0B7A75` / `#9ED8DB` | 95–104 |
 | `pharmacy` | Аптеки | B › E › A | C | `#138A52` / `#CDEFD9` | 95–104 |
 | `fitness` | Фитнес и спорт | D › C › B | E | `#E4572E` / `#C6F432` | 108–117 |
-| `real_estate` | Недвижимость и строительство | C › E › B | A | `#2E6F8E` / `#D9B26F` | 96–108 |
+| `real_estate` | Недвижимость и строительство | C › E › B › H | A | `#2E6F8E` / `#D9B26F` | 96–108 |
 | `auto` | Авто: продажа и сервис | C › D › B | E | `#D62828` / `#C9CED6` | 104–117 |
-| `it_saas` | IT, SaaS и HR-tech | C › B › A | — | `#2563EB` / `#7CF0C0` | 100–114 |
-| `finance` | Финансы, банки и финтех | E › B › A | C | `#0F6E5A` / `#E6C068` | 95–106 |
-| `ecommerce` | E-commerce и продавцы маркетплейсов | C › B › A | — | `#E8540F` / `#FFD43B` | 104–116 |
-| `personal_brand` | Личный бренд, эксперт, коуч | D › B › C › F › G | A | `#0A7CFF` / `#FFD60A` | 99–112 |
+| `it_saas` | IT, SaaS и HR-tech | C › I › B › A › H | — | `#2563EB` / `#7CF0C0` | 100–114 |
+| `finance` | Финансы, банки и финтех | E › B › A › F › H | C | `#0F6E5A` / `#E6C068` | 95–106 |
+| `ecommerce` | E-commerce и продавцы маркетплейсов | C › B › A › H | — | `#E8540F` / `#FFD43B` | 104–116 |
+| `personal_brand` | Личный бренд, эксперт, коуч | D › B › C › F › G › H › I | A | `#0A7CFF` / `#FFD60A` | 99–112 |
 | `travel` | Туризм и путешествия | B › C › D | A | `#0077B6` / `#F4A261` | 98–112 |
 | `kids_family` | Дети и семья | B › D › C | E | `#2A8C82` / `#FFB703` | 98–110 |
-| `religion_spirituality` | Религия, духовность, нравственность | G › F › E | A, C | `#2E8B6E` / `#E9D58A` | 96–104 |
+| `religion_spirituality` | Религия, духовность, нравственность | G › F › E | A, C, H, I | `#2E8B6E` / `#E9D58A` | 96–104 |
 | `default` | Другое / общий бизнес | B › A › D | — | `#0A7CFF` / `#FFD60A` | 99–110 |
 
 ### `education` — Образование и подготовка к экзаменам · Taʼlim va imtihonga tayyorlov · Білім беру және емтиханға дайындық
-**Styles:** **E** — Scores, deadlines and rule changes are news + numbers — E's cover/data cards and literal captions are made for it; **B** — Step-by-step study tips and lists read clearly as iOS cards with literal words; **D** — A teacher on camera builds trust; keyword headlines keep the key rule on screen; **G** — A teacher's calm selfie explanation with the key term as an editorial stack — cheap to film, reads like a study note.  
+**Styles:** **E** — Scores, deadlines and rule changes are news + numbers — E's cover/data cards and literal captions are made for it; **B** — Step-by-step study tips and lists read clearly as iOS cards with literal words; **D** — A teacher on camera builds trust; keyword headlines keep the key rule on screen; **G** — A teacher's calm selfie explanation with the key term as an editorial stack — cheap to film, reads like a study note; **H** — Course / intensive announcements: price reveal, lesson count and a programme list as dark cards, with the teacher's face in every page; **I** — Tutorials on digital tools and study apps: screens + push-ins make each step readable on a phone.  
 **Avoid:** **C** — Whips and 3D spectacle compete with dense study content; spend the budget on real score screenshots instead.  
 **Palette (no brand colours only):** `#1D5FD1` / `#F2B705` — notebook ink blue + school-pencil yellow; blue reads on light and dark; yellow only as highlighter fill under ink text.  
 **Art direction:** matte paper and soft-touch plastic materials, clean desk-scale objects, soft daylight from upper left, gentle shadow, palette of ink blue, warm white and pencil yellow, calm and orderly, no text on objects. Props: stack of notebooks with a bookmark, sharpened pencil, answer sheet with bubbles (blank), hourglass, graduation cap, desk lamp, open book, stopwatch.  
@@ -73,7 +73,7 @@ _Pass rates and 'average +N points' only from real records the client can show. 
 **Compliance:** No guarantees of admission, scores or grants. Results/testimonials must be real; student data shown only with consent (minors: parent consent). RU/KZ/UZ: comparative claims ('лучший', '№1') need proof; RU online ads need 'Реклама' marking + erid when paid. Exam-rule news must cite the official source on screen.  
 
 ### `online_school` — Онлайн-школы и курсы · Onlayn maktablar va kurslar · Онлайн мектептер мен курстар
-**Styles:** **B** — Lesson UI, modules and progress are literally app screens — B's iOS cards and iPhone proof show the product honestly; **C** — For course launches: 3D hero moments for the promise, UI scenes for the real platform; **D** — The author's face sells the course; 3D keywords keep the structure visible.  
+**Styles:** **B** — Lesson UI, modules and progress are literally app screens — B's iOS cards and iPhone proof show the product honestly; **C** — For course launches: 3D hero moments for the promise, UI scenes for the real platform; **D** — The author's face sells the course; 3D keywords keep the structure visible; **H** — Course offers are before/after promises — price on a white page, the editing-app demo and a lesson list sell the programme while the author stays on screen; **I** — Courses that teach software or workflows: step-by-step tutorial pace on real screens with a short face block.  
 **Avoid:** **E** — News framing reads as reporting, not an offer — use it only for a real cohort-results report.  
 **Palette (no brand colours only):** `#0F7B83` / `#FFC857` — deep teal + warm marigold, studious but friendly; teal reads on light and dark; marigold is a fill/pill colour under ink.  
 **Art direction:** soft-touch matte plastic and frosted glass, laptop-and-desk scale objects, soft studio light with a teal rim light, palette of deep teal, warm white and marigold, tidy and modern, no text on objects. Props: laptop with a blank glowing screen, play button tile, progress ring, certificate scroll (blank), headphones, calendar tile, checklist board.  
@@ -91,7 +91,7 @@ _No invented student counts, incomes or 'graduates earn X'. Income promises are 
 
 ### `food_cafe` — Кафе, рестораны и доставка еды · Kafe, restoran va taom yetkazib berish · Кафе, мейрамхана және тамақ жеткізу
 **Styles:** **B** — Menu cards, prices and real food photos in media layouts with a warm bed — appetite needs real images; **D** — The chef or owner on camera adds warmth and authenticity; keywords carry the dish name; **C** — For openings and new-menu launches: one 3D ingredient moment + UI price/menu cards.  
-**Avoid:** **A** — Voice-only faceless 3D can't make food look edible; generated dishes look fake; **E** — A cold white news page kills appetite.  
+**Avoid:** **A** — Voice-only faceless 3D can't make food look edible; generated dishes look fake; **E** — A cold white news page kills appetite; **H** — Needs light footage and an offer page; evening / moody restaurant shoots kill the dark type; **I** — Food needs product visuals, not UI screens.  
 **Palette (no brand colours only):** `#C8452A` / `#F2C14E` — paprika + saffron, warm and appetising; paprika reads on light and dark; saffron is a fill under ink (price pills, highlights).  
 **Art direction:** matte glazed ceramic, natural linen and warm wood surfaces, soft warm window light from the left, gentle steam, appetising warm palette of paprika, saffron and cream, single ingredient or utensil, no text. Props: cast-iron kazan, ceramic bowl with lid, single tomato and herbs, wooden spoon, teapot and piala, takeaway paper bag (unbranded), spice pinch bowls, bread tandyr-style loaf.  
 **Music (B/C/E):** warm, cosy lo-fi pulse, round sub-bass, 96–108 BPM. Voice only: style A/D; owner/chef story moments with real kitchen sound you want to keep.  
@@ -108,7 +108,7 @@ _Every dish shown must be on the real menu at the stated price. Generated images
 
 ### `bakery` — Кондитерские и пекарни · Qandolatchilik va novvoyxona · Кондитерлік және наубайхана
 **Styles:** **B** — Process steps, flavour lists and order cards with real cake photos; soft bed fits the cosy mood; **D** — The baker on camera with flour-on-the-table authenticity; keywords name the flavour or step; **C** — Seasonal launches: one 3D ingredient hero + UI order/price cards.  
-**Avoid:** **A** — Faceless 3D can't sell taste; generated cakes look plastic; **E** — Editorial news page is too dry for a treat.  
+**Avoid:** **A** — Faceless 3D can't sell taste; generated cakes look plastic; **E** — Editorial news page is too dry for a treat; **I** — Cakes need real product visuals, not UI screens.  
 **Palette (no brand colours only):** `#A0522D` / `#F3D9B1` — cinnamon crust + cream; cinnamon reads on light and dark; cream is a fill under ink.  
 **Art direction:** soft matte ceramic and powdered-sugar textures, light wood and parchment surfaces, soft diffused morning light, warm palette of cinnamon, cream and blush, airy and delicate, no text. Props: whisk, rolling pin, flour sack (unbranded), cake stand with dome (empty), single strawberry, piping bag, croissant, cake box with ribbon (unbranded).  
 **Music (B/C/E):** soft, sweet, cosy pad with gentle pulse, 96–106 BPM. Voice only: style A/D; ASMR-like process shots where real sound (crust crackle) is the point.  
@@ -124,8 +124,8 @@ _Portfolio = only the client's real cakes. Allergens (nuts, gluten, lactose) men
 **Compliance:** 'Без сахара / полезный / ПП' only if literally true and the client confirms; health claims for food are regulated. Alcohol-containing desserts: don't advertise the alcohol. Show allergens when relevant. Prices and lead times must be current.  
 
 ### `beauty` — Салоны красоты и косметология · Goʻzallik salonlari va kosmetologiya · Сұлулық салондары және косметология
-**Styles:** **D** — The master on camera = trust; keyword headlines name the procedure while the face stays the brand; **B** — Price lists, procedure steps and consented before/after in compare layouts read cleanly as iOS cards; **C** — New-service launches: elegant 3D product moments + UI booking cards.  
-**Avoid:** **E** — News/data page is cold for a sensory, personal service; **A** — No faces may be generated, so faceless 3D can't show results; use it only for skincare explainers.  
+**Styles:** **D** — The master on camera = trust; keyword headlines name the procedure while the face stays the brand; **B** — Price lists, procedure steps and consented before/after in compare layouts read cleanly as iOS cards; **C** — New-service launches: elegant 3D product moments + UI booking cards; **H** — Service + price offers (packages, before/after results) on light salon footage; the accent recolours to the brand.  
+**Avoid:** **E** — News/data page is cold for a sensory, personal service; **A** — No faces may be generated, so faceless 3D can't show results; use it only for skincare explainers; **I** — Results need real before/after visuals, not UI screens.  
 **Palette (no brand colours only):** `#B2456E` / `#E9C9B8` — berry + nude, refined rather than candy pink; berry reads on light and dark; nude is a fill under ink.  
 **Art direction:** satin and frosted-glass cosmetic materials, soft beauty-dish light with a gentle highlight, clean marble or travertine surface, palette of berry, nude and warm ivory, minimal and premium, no text. Props: frosted glass serum bottle (unbranded), nail polish bottle, comb and scissors, cream jar, jade roller, towel roll, flower petal, mirror compact.  
 **Music (B/C/E):** smooth, airy, soft sub-bass with light shimmer, 98–108 BPM. Voice only: style A/D; injection/medical-cosmetology topics; client consent/result stories.  
@@ -142,7 +142,7 @@ _Before/after without consent is not usable. Do not retouch results. Injections,
 
 ### `medicine_dental` — Медицина и стоматология · Tibbiyot va stomatologiya · Медицина және стоматология
 **Styles:** **D** — A real doctor on camera is the strongest trust signal; keyword headlines anchor the medical term; **B** — Calm iOS cards for steps, myths vs facts and price-list transparency; **E** — Health statistics and 'what changed' explainers with sources on screen.  
-**Avoid:** **C** — Whips, glitches and glossy spectacle read as hype for health — trust drops.  
+**Avoid:** **C** — Whips, glitches and glossy spectacle read as hype for health — trust drops; **I** — Fast beat-driven screen tutorials feel careless for medical topics.  
 **Palette (no brand colours only):** `#0B7A75` / `#9ED8DB` — clinical teal + soft aqua; calm, not hospital-cold; teal reads on light and dark; aqua is a fill under ink. No red-cross red (protected emblem).  
 **Art direction:** clean ceramic-white and soft frosted-glass materials, stylised non-anatomical forms, soft even clinical daylight, palette of teal, aqua and warm white, calm and hygienic, no text. Props: stylised ceramic tooth model, toothbrush, dental mirror, clipboard (blank), stethoscope, calendar tile, shield icon, water glass.  
 **Music (B/C/E):** calm, steady, very soft pad, 95–104 BPM. Voice only: style A/D; diagnoses, pain, children's treatment, any patient story — default to voice-only when in doubt.  
@@ -192,7 +192,7 @@ _No transformation promises with timelines. Body before/after only with consent;
 **Compliance:** No weight-loss guarantees or timelines. Sports nutrition/BAД: not advertised in these reels (RU BAД warning otherwise). Consent from every identifiable person in footage. No dangerous technique shown as recommended.  
 
 ### `real_estate` — Недвижимость и строительство · Koʻchmas mulk va qurilish · Жылжымайтын мүлік және құрылыс
-**Styles:** **C** — 3D architectural objects for the vision + UI cards for prices, layouts and mortgage terms; **E** — Price per m², market data and 'what changed' explainers with sources; **B** — Checklists (what to ask the developer), layouts and payment plans as iOS cards.  
+**Styles:** **C** — 3D architectural objects for the vision + UI cards for prices, layouts and mortgage terms; **E** — Price per m², market data and 'what changed' explainers with sources; **B** — Checklists (what to ask the developer), layouts and payment plans as iOS cards; **H** — Offer reels only: price / payment terms on a white page and the included features as dark cards, the agent on light footage.  
 **Avoid:** **A** — Voice-only 3D can't show the real building or floor plan; fine only for abstract mortgage explainers.  
 **Palette (no brand colours only):** `#2E6F8E` / `#D9B26F` — slate blue + brass/sand, solid and premium; slate blue reads on light and dark; brass is a fill under ink.  
 **Art direction:** architectural-model materials: matte white plaster, light oak, brushed brass and clear glass, soft late-afternoon sunlight with long shadows, palette of slate blue, sand and warm white, calm premium mood, no text. Props: white architectural model of a residential block, house keys on a ring, floor-plan blueprint roll, measuring tape, door with brass handle, window frame, hard hat, calculator.  
@@ -226,7 +226,7 @@ _Car brands/models only when the client really sells/services them. Blur number 
 **Compliance:** Never depict or encourage dangerous driving. Car-loan/lease offers follow finance rules (lender, all cost conditions); 'кредит без отказа' is misleading. Price 'от' with conditions; no 'lowest price' without proof. Third-party car brands only when the client is authorised/really sells them.  
 
 ### `it_saas` — IT, SaaS и HR-tech · IT, SaaS va HR-tech · IT, SaaS және HR-tech
-**Styles:** **C** — Product promos: cinematic 3D for the pain/promise, real UI scenes for the product; **B** — Feature tutorials and objection handling: iPhone proof, glove taps, chat bubbles on real screens; **A** — Faceless tech/AI explainers are A's home turf; strong keywords + 3D metaphors.  
+**Styles:** **C** — Product promos: cinematic 3D for the pain/promise, real UI scenes for the product; **I** — Product demo grammar: real UI in window / phone / chat mockups with push-ins, step diagrams and a logo link for integrations — the reference niche (AI tools, automation, HR-tech platforms); **B** — Feature tutorials and objection handling: iPhone proof, glove taps, chat bubbles on real screens; **A** — Faceless tech/AI explainers are A's home turf; strong keywords + 3D metaphors; **H** — The editor-UI page, progress bar and counter turn a founder's talking head into a product demo without screen-recording.  
 **Palette (no brand colours only):** `#2563EB` / `#7CF0C0` — product blue + signal mint, no purple AI-gradient; blue reads on light and dark; mint is a fill under ink (status pills, highlights).  
 **Art direction:** glossy soft-touch plastic and frosted glass with subtle inner glow, clean studio light with a cool rim light, palette of product blue, mint and graphite on neutral, precise and minimal, no text. Props: glass app tile, toggle switch, calendar tile, clock, server block, chat bubble, gear, shield with checkmark, puzzle piece, notification bell.  
 **Music (B/C/E):** clean, modern, subtle sub-bass groove, 100–114 BPM. Voice only: style A/D; detailed tutorials where clicks/SFX would distract.  
@@ -242,7 +242,7 @@ _Demo accounts with fake-but-neutral data only; never real employee/customer dat
 **Compliance:** '№1'/'лучший'/'первый' claims need documented proof. Customer logos and case numbers only with permission and real data. No personal data in screenshots (labour/HR data is sensitive). 'Free' must state limits (trial length, plan).  
 
 ### `finance` — Финансы, банки и финтех · Moliya, banklar va fintech · Қаржы, банктер және финтех
-**Styles:** **E** — Rates, inflation and 'what changed' explainers with sources — sober data cards build trust; **B** — Calm iOS cards: calculators, step-by-step app flows, myth vs fact; **A** — Voice-only, faceless concept explainers (what is a deposit, how compound interest works).  
+**Styles:** **E** — Rates, inflation and 'what changed' explainers with sources — sober data cards build trust; **B** — Calm iOS cards: calculators, step-by-step app flows, myth vs fact; **A** — Voice-only, faceless concept explainers (what is a deposit, how compound interest works); **H** — Offer reels only: the rate or price on a white page, the steps as dark cards, the expert on light footage.  
 **Avoid:** **C** — Whips, glitches and 3D spectacle read as hype — dangerous for money topics.  
 **Palette (no brand colours only):** `#0F6E5A` / `#E6C068` — deep emerald + muted gold; trustworthy, not flashy; emerald reads on light and on dark at large sizes (headline/number scale); gold is a fill under ink. Don't mimic a specific bank's brand colours.  
 **Art direction:** matte ceramic and brushed-metal materials, precise soft studio light, neutral stone surface, palette of deep emerald, muted gold and warm grey, calm and trustworthy, no text. Props: bank card (blank, unbranded), piggy bank, stacked coins (neutral, no currency marks), calculator, safe door, shield, line-chart tile (no numbers), wallet.  
@@ -259,7 +259,7 @@ _Every number on screen comes from the client's official terms or a cited source
 **Compliance:** Show licence number + legal name; get the client's legal/compliance approval before publishing. No guaranteed returns, 'no risk', or past performance as a promise; investment content needs a risk disclaimer. Credit ads: state ALL cost-affecting conditions (RU 38-ФЗ ст.28: if one is named, all must be; ПСК). KZ/UZ have equivalent rules — confirm. No crypto/forex/betting promotion; no fabricated rates or screenshots.  
 
 ### `ecommerce` — E-commerce и продавцы маркетплейсов · E-commerce va marketpleys sotuvchilari · E-commerce және маркетплейс сатушылары
-**Styles:** **C** — The product as a 3D hero + UI cards for price, reviews and listing — strong for product promos; **B** — Seller tips, listing checklists and real stats screenshots as iOS cards; **A** — Faceless explainers of seller tactics with punchy keywords.  
+**Styles:** **C** — The product as a 3D hero + UI cards for price, reviews and listing — strong for product promos; **B** — Seller tips, listing checklists and real stats screenshots as iOS cards; **A** — Faceless explainers of seller tactics with punchy keywords; **H** — Offer + price + feature list on white pages, the seller on camera — clean, no meme SFX.  
 **Palette (no brand colours only):** `#E8540F` / `#FFD43B` — shop orange + price-tag yellow; avoid marketplace brand purples/blues; orange reads on light and dark at headline sizes; yellow is a fill under ink (price tags, pills).  
 **Art direction:** glossy product-photography materials, cardboard and tissue-paper packaging, bright clean studio light with soft shadow, palette of shop orange, warm white and tag yellow, crisp and commercial, no text. Props: shipping box (unbranded), price tag, shopping bag (unbranded), star rating tile (no numbers), delivery truck toy-like, barcode tag (blank), phone with blank shop screen, cart.  
 **Music (B/C/E):** upbeat, bright, bouncy sub-bass, 104–116 BPM. Voice only: style A/D; detailed analytics walkthroughs.  
@@ -275,7 +275,7 @@ _Marketplace UI only as the client's own real screenshots; never fake a listing,
 **Compliance:** Discounts only from a real previous price; state promo conditions and dates. No fake reviews, ratings or sales numbers. Marketplace names are trademarks: mention factually, no implied partnership. Excluded categories: alcohol, tobacco/vapes, weapons, counterfeit goods.  
 
 ### `personal_brand` — Личный бренд, эксперт, коуч · Shaxsiy brend, ekspert, kouch · Жеке бренд, сарапшы, коуч
-**Styles:** **D** — The face IS the brand; A keywords and 3D beside the speaker make an expert's talk premium; **B** — The reference look for experts (iOS keynote): literal words, profile-card CTA, chat objections; **C** — Talking head at hook/CTA with cinematic 3D + UI between — for launches and big ideas; **F** — footage with two-framing cuts + kinetic stacks; **G** — values / mindset talks as a phone selfie with meaning-coded editorial stacks.  
+**Styles:** **D** — The face IS the brand; A keywords and 3D beside the speaker make an expert's talk premium; **B** — The reference look for experts (iOS keynote): literal words, profile-card CTA, chat objections; **C** — Talking head at hook/CTA with cinematic 3D + UI between — for launches and big ideas; **F** — footage with two-framing cuts + kinetic stacks; **G** — values / mindset talks as a phone selfie with meaning-coded editorial stacks; **H** — Expert services and mini-courses: one-word punchlines in a heavy grotesk with a hand-written accent read premium and stay legible; **I** — Marketers, SMM and agency owners: the content workflow on screen (reel grids, analysis cards) with short head blocks and a CTA keyword.  
 **Avoid:** **A** — Faceless hides the person the brand is built on; use only for a side explainer series.  
 **Palette (no brand colours only):** `#0A7CFF` / `#FFD60A` — system blue + highlighter yellow — B's native accents, neutral for any expert; blue reads on light and dark; yellow is a selection/highlight fill under ink.  
 **Art direction:** glossy soft-touch materials and frosted glass, clean studio light with soft rim, palette of warm neutrals with a single blue accent, minimal and confident, no text. Props: microphone, notebook and pen, coffee cup, lightbulb, chess piece, compass, target with arrow, speech bubble.  
@@ -327,7 +327,7 @@ _Children's faces are the strictest privacy item: no consent → no face (blur o
 
 ### `religion_spirituality` — Религия, духовность, нравственность · Din, maʼnaviyat, axloq · Дін, рухани құндылықтар, адамгершілік
 **Styles:** **G** — the reference look for reflective faith talks: calm selfie, editorial stacks with meaning-coded emphasis (pink glow = devotion, serif = remembrance), light-only generated scenes, client calligraphy; **F** — a more direct lecture rhythm without sacred imagery; **E** — announcements (Ramadan schedule, event dates, charity totals).  
-**Avoid:** **A** — glossy 3D toys trivialise sacred topics; **C** — whips/portals clash with a reflective tone.  
+**Avoid:** **A** — glossy 3D toys trivialise sacred topics; **C** — whips/portals clash with a reflective tone; **H** — Sales-ad grammar (price pages, punchline stacks) is wrong for faith talks; **I** — Fast screen-tutorial grammar with a sub-heavy beat is wrong for reflective faith talks.  
 **Palette (no brand colours only):** `#2E8B6E` / `#E9D58A` — deep green + parchment gold.  
 **Art direction:** cinematic, reverent, soft volumetric light, warm amber and deep navy, dust in light beams, symbolic not literal, no text, **no faces**. Props: open book of light, lantern, tasbih, light through a geometric lattice, path of lights, hands releasing light, dawn horizon, date palm silhouette.  
 **Music:** calm ambient pads or vocal-only (nasheed), 96–104 BPM — **ask whether instruments are acceptable**; voice-only when the client prefers it or recitation is present.  

@@ -24,6 +24,13 @@ Rules (references/contracts.md → "Caption track"):
     `emph: {i, treat, tuck, leadAlign}`; phrases inside scenes[].statements windows (or a scene with
     "statement": true) get kind "statement" (white M two-line); the rest kind "small". assemble.py renders them with
     RSG.captionTrack (one stack per phrase, per-word reveal on the onset, hard swaps).
+  * style H (kinetic triple stacks): same emphasis marks as G (the mark = the BIG word, its `tuck` words become the
+    script's tag); phrases ≤ 5 words / ≤ 34 chars, kind "stack", `emph: {i, script}` (script = the word before BIG
+    when the BIG has ≥ 2 words before it); unmarked phrases → RSH defaults (BIG = last, script = the one before);
+    a stack stays ≥ 0.5 s after its BIG lands. Rendered by RSH.captionTrack (style-h.md §4).
+  * style I (small head captions): 1–2 words / ≤ 16 chars, hard swaps; the CTA keyword (brief.cta_keyword) in the
+    last three phrases gets `key: <word index>` (orange in RSI.captionTrack); phrases with kind "big" render as big
+    single words (set by the director for motion ranges).
 """
 from __future__ import annotations
 
@@ -38,10 +45,12 @@ PAUSE = 0.28          # s — a gap this long between two words swaps the phrase
 LEAD = 0.03           # s — word fully visible at onset − LEAD
 REVEAL = 0.08         # s — word reveal tween length (starts at onset − LEAD − REVEAL)
 HOLD = 0.55           # s — keep the last phrase of a run this long after its last word
-EMPH_HOLD = 0.8       # s — style G: an emphasis stack stays ≥ this long after its emphasis word lands
-STYLE_Y = {"d": 1470, "f": 1328, "g": 1335}  # caption centre y (px) by style; others 1440 (lower third, face-safe band 1250–1500)
-STYLE_LIMITS = {"f": (3, 22), "g": (4, 24)}      # (max words, max chars) per phrase by style; default (MAX_WORDS, MAX_CHARS)
-FOOTAGE_STYLES = ("d", "f", "g")        # styles that always sit on talking-head footage
+EMPH_HOLD = {"g": 0.8, "h": 0.5}   # s — styles G/H: an emphasis stack (G) / triple stack (H) stays ≥ this long after its emphasis / BIG word lands
+# caption centre y (px) by style; others 1440 (lower third, face-safe band 1250–1500). H: BIG-word baseline (upper third); I: chest band
+STYLE_Y = {"d": 1470, "f": 1328, "g": 1335, "h": 800, "i": 1000}
+# (max words, max chars) per phrase by style; default (MAX_WORDS, MAX_CHARS). H: lead ≤ 3 + script + BIG; I: 1–2 words
+STYLE_LIMITS = {"f": (3, 22), "g": (4, 24), "h": (5, 34), "i": (2, 16)}
+FOOTAGE_STYLES = ("d", "f", "g", "h", "i")   # styles that always sit on talking-head footage
 DEFAULT_Y = 1440
 SENT_END = re.compile(r"[.!?…:;]$")
 COMMA = re.compile(r"[,—–]$")
@@ -307,30 +316,44 @@ def plan_captions(work: Path, plan: dict | None = None, brief: dict | None = Non
     style = str(plan.get("style") or brief.get("style") or "a").lower()
     mw, mc = STYLE_LIMITS.get(style, (MAX_WORDS, MAX_CHARS))
     warns: list[str] = []
-    if style == "g":
+    if style in ("g", "h"):
         words, emarks, warns = apply_emphasis(words, emphasis_marks(plan, brief))
         phrases = build(words, ranges, mw, mc, emarks)
-        sw = statement_windows(plan)
-        for p in phrases:
-            if "emph" not in p:
-                t0 = p["words"][0]["s"]
-                p["kind"] = "statement" if any(a <= t0 < b for a, b in sw) else "small"
-            else:
+        if style == "h":   # every phrase is a triple stack; the mark is the BIG word, the word before it the script
+            for p in phrases:
                 p["kind"] = "stack"
+                if "emph" in p and p["emph"].get("i", 0) >= 2 and "script" not in p["emph"]:
+                    p["emph"]["script"] = p["emph"]["i"] - 1
+        else:
+            sw = statement_windows(plan)
+            for p in phrases:
+                if "emph" not in p:
+                    t0 = p["words"][0]["s"]
+                    p["kind"] = "statement" if any(a <= t0 < b for a, b in sw) else "small"
+                else:
+                    p["kind"] = "stack"
         # an emphasis stack must be readable: hold it ≥ EMPH_HOLD after the emphasis onset; the next phrase starts
         # later and its early words reveal on its show time (late, never early)
+        hold = EMPH_HOLD[style]
         for i, p in enumerate(phrases[:-1]):
-            if "emph" not in p:
+            if "emph" not in p and style == "g":
                 continue
-            t_e = p["words"][p["emph"]["i"]]["s"]
+            bi = p["emph"]["i"] if "emph" in p else len(p["words"]) - 1   # H: unmarked → BIG = last word
+            t_e = p["words"][bi]["s"]
             q = phrases[i + 1]
-            if p.get("swap") and p["hide"] - t_e < EMPH_HOLD:
-                new = round(t_e + EMPH_HOLD, 3)
+            if p.get("swap") and p["hide"] - t_e < hold:
+                new = round(t_e + hold, 3)
                 if q["range"] == p["range"] and new < q["words"][-1]["s"] + 0.3:
                     p["hide"] = new
                     q["show"] = new
     else:
         phrases = build(words, ranges, mw, mc)
+    if style == "i":  # CTA keyword (brief.cta_keyword, e.g. "схема") → orange in RSI.captionTrack
+        kw = _norm(str(brief.get("cta_keyword") or "")).strip("«»\"")
+        for p in phrases[-3:]:
+            for k, w in enumerate(p["words"]):
+                if kw and _norm(w["w"]) == kw:
+                    p["key"] = k
     if style == "f":  # highlight words: digits + brief.captions_highlight (yellow in the assembled track)
         hl = {str(x).lower() for x in (brief.get("captions_highlight") or [])}
         for p in phrases:

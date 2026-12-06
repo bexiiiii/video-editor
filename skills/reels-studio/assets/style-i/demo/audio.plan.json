@@ -1,0 +1,76 @@
+{
+ "bed_gap_lu": 9.0,
+ "first_cut": 2.62,
+ "events": [
+  {
+   "t": 0.0,
+   "sfx": "boom_sub",
+   "gain_db": 0.0
+  },
+  {
+   "t": 0.0,
+   "sfx": "swoosh_up",
+   "gain_db": -5.0
+  },
+  {
+   "t": 2.44,
+   "sfx": "whoosh_short",
+   "gain_db": -3.0
+  },
+  {
+   "t": 5.26,
+   "sfx": "whoosh_air",
+   "gain_db": -4.0
+  },
+  {
+   "t": 11.44,
+   "sfx": "whoosh_short",
+   "gain_db": -3.0
+  },
+  {
+   "t": 12.5,
+   "sfx": "tick",
+   "gain_db": -6.0
+  },
+  {
+   "t": 12.5,
+   "sfx": "notification",
+   "gain_db": -11.0
+  },
+  {
+   "t": 16.62,
+   "sfx": "whoosh_short",
+   "gain_db": -3.0
+  },
+  {
+   "t": 19.58,
+   "sfx": "whoosh_air",
+   "gain_db": -4.0
+  },
+  {
+   "t": 21.46,
+   "sfx": "pop",
+   "gain_db": -5.0
+  },
+  {
+   "t": 21.71,
+   "sfx": "pop_bright",
+   "gain_db": -6.0
+  },
+  {
+   "t": 21.98,
+   "sfx": "whoosh_short",
+   "gain_db": -4.0
+  },
+  {
+   "t": 23.48,
+   "sfx": "whoosh_short",
+   "gain_db": -4.0
+  },
+  {
+   "t": 24.88,
+   "sfx": "impact_soft",
+   "gain_db": -2.0
+  }
+ ]
+}

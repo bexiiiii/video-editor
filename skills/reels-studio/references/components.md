@@ -364,6 +364,51 @@ Treatments (`treat`): `bold-yellow` `#F9E376` · `glow-pink` `#FAE0F9` + lilac g
 Demo = 10 beats / 26 s, Russian, neutral topic (keeping your word at work), brand "Link HR" / "@linkhr": head-emphasis (hook, bold-yellow) → insert-kinetic (white flash → mint, navy L/S/L/XL) → head-emphasis (yellow run) → insert-scene (procedural light placeholder, glow-yellow flicker + translucent 100%) → head-emphasis (small line → glow-pink run → spread lead + serif-pink) → head (small lines) → statement (M two lines) → head-emphasis (red run incl. XL "слов", bold-white + spread tuck + glide) → head-emphasis closer (red / spread / red, glide) → statement CTA. 6 layouts, 7 treatments. `lint` 0 errors (2 density + 1 nested-img warnings for the single-file demo). Render-frame measurements vs reference stills (same masks): "где очень много / слов" lead x-band 1206–1261 (ref 1194–1257), emphasis 1256–1415 w 558 (ref 1259–1415 w 538); closer "даже · важнее" 1296–1351 (ref 1299–1349), "слово" 1190–1301 w 486 (ref 1169–1291 w 528); hook lead 1230–1279 (ref 1244–1298); reveal = 3-frame fade + blur + rise (30 fps strip matches `tr_21.0`). Font fit: Inter Tight 700 at −0.09 em = 1.01–1.04 × reference widths. Assembled path checked on a synthetic work dir (reference transcript + scenes[].emphasis): captions.py style g → 47 phrases, 100 % coverage, `RSG.captionTrack` stacks render, `lint` 0 errors. Rendered `demo/style-g-demo.mp4` (1080×1920, 30 fps, 26 s, silent).
 Known deviations: footage is a labelled slot; the generated scene is a procedural abstract placeholder (no people); the calligraphy insert is not in the demo (client file only, sensitive-content rule).
 
+## Style H — "Before/After Edit" (light talking head + kinetic triple stacks + white demo pages) · `assets/style-h/`
+Load: GSAP → `lib/runtime.js` → `lib/tokens-h.css` → `lib/h.js` (assembler: style `h` → pack `h`, root bg `#F9F9F9`, hard
+cuts by default, caption track = `RSH.captionTrack` built inside `await RSH.ready()`); in scenes build inside
+`await RSH.ready()`, register the timeline last. Spec `style-h.md`, numbers `teardowns/style-h/smirnov_ads.md`.
+Contract: `RSH.x(container, props, tl, at)` → element; absolute timeline seconds; seek-safe fromTo/set; deterministic;
+stacks leave only at `until` (blur 0.15 s). Head never reframed (edit_head `--framing none`).
+
+### Builders
+- `RSH.stack(c, {y=800, lead:{words,mode:'type'|'slide'|'fade'}, script:{text,at,tag:{text,at},flourish}, bold:{text,at,dir,keepCase,dot}, bar, marks, icon, bubbles, bloom=true, until}, tl)` — the triple stack.
+- `RSH.lead / RSH.script / RSH.bold` — the three lines alone (script auto-switches to Bad Script for Kazakh letters; BIG fits ≤ 880 px).
+- `RSH.progress(c, {n=5, cy, at, fill:[t…] | from,to, until}, tl)` — segmented bar (pill 520×120, blocks 80 px).
+- `RSH.marks(c, {y, set, at}, tl)` brush crosses · `RSH.bubbles(c, {x,y,at}, tl)` · `RSH.tile(c, {kind:'badge'|'fn'|'play'|'check', cx, cy, cursor, at}, tl)` · `RSH.phoneFrame(c, {at, until}, tl)` · `RSH.waveChip(c, {y, at, play, until}, tl)`.
+- `RSH.media / RSH.footage(c, {media:{node|src|label,sub}, rect, defocus, push}, tl, at)` — real footage or labelled slot (never a drawn person).
+- `RSH.editorUI(c, {preview, chip, timecode, caps:[t…], cuts:[t…], play:{t0,t1}, y}, tl, at)` — editing-app mock.
+- `RSH.counter(c, {from,to,at,dur,y,size,cols,rows,gridTop,tiles}, tl)` — count-up with accent edge + clip grid.
+- `RSH.cardList(c, {frame, items:[{t1,t2,sub,at}], cy}, tl, at)` — dark title cards under a framed video.
+- `RSH.tx.shrink(box, rect, tl, at)` · `RSH.tx.expand(box, fromRect, tl, at)` · `RSH.tx.morph(box, a, b, tl, at)` · `RSH.tx.out(node, tl, at)`.
+- `RSH.theme(el, 'red'|'blue'|{accent,script,blob,pale,empty})` · `RSH.captionTrack(c, plan, tl)`.
+- Constants: `RSH.STACK`, `RSH.FRAME {116,820,848×476,r44}`, `RSH.PREVIEW {404,590,272×480,r28}`, `RSH.M` (motion).
+
+### Layouts — `RSH.layout.<id>(clip, spec, tl, at)` → layer (`.parts`)
+`head` · `headKinetic` · `statementCard` · `uiDemo` · `number` · `list` · `cta` (see style-h.md §5).
+White pages (statementCard / uiDemo / list) show the speaker inside a frame: the scene passes its own framework
+`<video>` of `media/head.mp4` (muted, `data-start` = scene start, media offset = scene start) as `spec.media.node`;
+head scenes (`kind:"head"`) need no scene HTML — the stacks come from the caption track.
+
+### Verification (demo)
+`assets/style-h/demo/` — 24 s, 8 clips, 7 layout uses (headKinetic ×3, statementCard, uiDemo, number, list, cta),
+lint 0 errors, rendered with sound (`audio.wav`: voice placeholder + 144-BPM bed + light kit SFX, −14.0 LUFS / −1 dBTP).
+
+## Style I — "Red Product Demo" (crimson grid page + real UI + big single words) · `assets/style-i/`
+Load: GSAP → `lib/runtime.js` → `lib/tokens-i.css` → `lib/i.js` (assembler: style `i` → pack `i`, root bg `#000000`, hard
+cuts by default, caption track = `RSI.captionTrack` built inside `await RSI.ready()`); in scenes build inside
+`await RSI.ready()`. Contract `RSI.x(container, props, tl, at)`. Spec `style-i.md`, numbers `teardowns/style-i/sergienko.md`.
+References are 25 fps; the assembler stays at 30 fps (all RSI timings are in seconds).
+- Page: `RSI.page(c, {theme:'red'|'light'|'dark', handle:'@x', drift:{dur,to}})` → `.cam` (grid + handle zoom with it); `RSI.camera(node, tl, keys, {from, origin, setAt})`.
+- Type: `RSI.bigWords(c, {words:[{w,at}], until, y=960})` hard swaps · `RSI.captions(c, {words:[{w,at,key?}], y=1000})` small head captions, `key` = orange CTA keyword · `RSI.list(c, {items:[{text,at}], top})` blur-rise steps · `RSI.band(c, {words})` hook title band.
+- UI: `RSI.window(c, {left,top,width,height, content})` · `RSI.chat(c, {name, greeting?, prompt, typeAt, attach:{src|build,at}, chips})` · `RSI.type(node, text, tl, at)` · `RSI.phone(c, {content, words, cx, cy, height})` · `RSI.ui.app(c, {title, rows, taps, checks}, tl)` · `RSI.ui.cover(c, {kind, title})`.
+- Diagrams: `RSI.tree(c, {root, labels:[{text,at}]})` · `RSI.cards(c, {items:[{label,title,lines,at}], cy})` · `RSI.grid(c, {items, cols, cw, ch, at, stagger})` · `RSI.rows(c, {rows, prompt})` · `RSI.logos(c, {a, b, cy, at})` · `RSI.tile(c, {cx,cy,size,bg,svg|text,at})` · `RSI.callouts(c, {clips, labels})`.
+- Footage: `RSI.footage(c, {node|src|transparent, box?})` (labelled slot otherwise; never a drawn person).
+- Transitions: `RSI.tx.blurIn(tl, page, at)` · `RSI.tx.zoomIn(tl, page, at)` · `RSI.fadeIn` · `RSI.ghostIn`; hard cut otherwise.
+- Layouts: `RSI.layout.{hook, statement, head, cta, split, window, chat, phone, tree, cards, grid, logos, callouts, rows}(clip, spec, tl, at)`.
+- Captions in assembled runs: `RSI.captionTrack(c, plan, tl)` (head scenes `kind:"head"`; page scenes `kind:"motion"` carry their own big words). Audit: `RSI.audit(root)`.
+Demo `assets/style-i/demo/` (prepare.sh, build_audio.py).
+
 ## Technique pack "head-umar" (optional, any style) · `assets/techniques/head-umar.{css,js}` → global `RSX`
 
 The talking-head editorial techniques from the creator's earlier reels (teardowns `style-b/Dd1b9kEA-KL.md`, `Dd3Uz4Mgbn-.md`), kept as opt-in tools — **not** part of Style D. Depends on RS + RSB (if RSB is missing, `RSX.available === false` and nothing is defined beyond that flag). Assembler always copies `assets/techniques/*` to `composition/lib/techniques/` and loads `head-umar.css/js` after the style packs; if a scene calls `RSX.` and the style lacks pack b, b is added. All CSS is scoped to `.rsx-*`, so loading it is inert. Build after `await RSX.ready()` (glyph metrics). Lint-checked with a 3-technique test scene (lens + jump zoom, chest-band stat morph, karaoke caption) over a footage slot: 0 errors.

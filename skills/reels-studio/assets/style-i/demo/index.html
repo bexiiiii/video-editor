@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Style I demo — Red Product Demo</title>
+    <!-- Run ./prepare.sh first: copies runtime + Style I pack into ./lib (HyperFrames forbids "../" paths) and builds
+         audio.wav (voice + procedural bed + CC0 SFX, −14 LUFS) with build_audio.py.
+         Identity is the demo brand "Link HR" / "@linkhr" — never the reference creator.
+         Footage = labelled neutral slot (never a drawn person). Every UI on screen is self-made neutral UI (RSI.ui / RSI.chat /
+         RSI.window) — no third-party product screens. Voice = local macOS TTS stand-in for the client's own voice.
+         Topic: an AI content workflow (references → style → transcript → plan → edit). All times = voice word onsets. -->
+    <link rel="stylesheet" href="lib/tokens-i.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="lib/runtime.js"></script>
+    <script src="lib/i.js"></script>
+    <style>
+      body { margin: 0; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <!-- Hard cuts between clips (Style I default); the blur dissolve into the tree and the UI fade-ins live inside clips. -->
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="26.8">
+      <div id="s1" class="scene clip" data-start="0" data-duration="2.62" data-track-index="1"></div>
+      <div id="s2" class="scene clip" data-start="2.62" data-duration="2.78" data-track-index="2"></div>
+      <div id="s3" class="scene clip" data-start="5.4" data-duration="3.22" data-track-index="1"></div>
+      <div id="s4" class="scene clip" data-start="8.62" data-duration="2.98" data-track-index="2"></div>
+      <div id="s5" class="scene clip" data-start="11.6" data-duration="5.2" data-track-index="1"></div>
+      <div id="s6" class="scene clip" data-start="16.8" data-duration="2.96" data-track-index="2"></div>
+      <div id="s7" class="scene clip" data-start="19.76" data-duration="2.4" data-track-index="1"></div>
+      <div id="s8" class="scene clip" data-start="22.16" data-duration="1.5" data-track-index="2"></div>
+      <div id="s9" class="scene clip" data-start="23.66" data-duration="3.14" data-track-index="1"></div>
+      <audio id="mix" src="audio.wav" data-start="0" data-duration="26.8" data-track-index="9"></audio>
+    </div>
+    <script>
+      (async function () {
+        await RSI.ready();
+        const tl = gsap.timeline({ paused: true });
+        const $ = (id) => document.getElementById(id);
+        const L = RSI.layout;
+        const H = "@linkhr";
+        const HEAD = { label: "ваше видео", sub: "говорящая голова · 9:16" };
+        const W = (pairs) => pairs.map(([w, at]) => ({ w, at }));
+        const cover = (kind, title) => ({ kind, title });
+        const AI_TILE = { bg: "#E8693A", svg: RSI.SPARK("#FFFFFF") };
+        const BRAND_TILE = { bg: "#FFFFFF", text: "L", color: "#C8101A" };
+
+        /* s1 · hook — tilted 2×2 reel covers + the claim on the red title band, one chunk per spoken onset. */
+        L.hook($("s1"), { handle: H, dur: 2.62, bandY: 960,
+          covers: [cover("red", "10 хуков"), cover("dark", "монтаж за 10 минут"), cover("dark", "стиль"), cover("red", "план сцен")],
+          words: W([["как монтировать", 0.0], ["рилс с ИИ", 0.72], ["быстро", 1.42], ["и красиво", 1.78]]) }, tl, 0);
+
+        /* s2 · chat on the light page — reference covers fill a 3×3 grid (ghost fade), the grid shrinks up and the chat
+           prompt slides in; the prompt types at 25 cps with the warm streaming glow. */
+        const covers9 = ["хук", "стиль", "палитра", "титры", "темп", "b-roll", "кадр", "ритм", "cta"].map((t, i) => cover(i % 3 === 1 ? "dark" : "red", t));
+        covers9[5].ghost = true;
+        L.chat($("s2"), { theme: "light", handle: H,
+          grid: { items: covers9, at: 2.68, stagger: 0.09 },
+          gridShrink: { at: 3.9, scale: 0.56, y: -380 },
+          chatEnter: 3.95,
+          chat: { left: 140, top: 1010, width: 800, name: "Дана", prompt: "Разбери стиль моих референсов", typeAt: 4.12 } }, tl, 2.62);
+
+        /* s3 · tree — reference clip root, legs + labels on the onsets; blur dissolve in, page drift 1 → 1.05. */
+        L.tree($("s3"), { handle: H, dur: 3.22, root: cover("dark", "референс"),
+          labels: [{ text: "палитра", at: 5.48 }, { text: "шрифты", at: 6.14 }, { text: "титры", at: 6.8 }, { text: "переходы", at: 7.42 }, { text: "анимация", at: 7.94 }] }, tl, 5.4);
+
+        /* s4 · statement — big single words hard-cutting on every onset. */
+        L.statement($("s4"), { handle: H, words: W([["так", 8.72], ["он", 8.86], ["опирается", 9.04], ["на примеры", 9.62], ["а не на", 10.12], ["«сделай", 10.58], ["красиво»", 10.92]]) }, tl, 8.62);
+
+        /* s5 · window — desktop app fades in tilted, the camera pushes into the input (UI only; grid + handle stay),
+           the source clip drops in (ding), the prompt types, pull-out up, the step list blur-rises below. */
+        L.window($("s5"), { handle: H, box: { left: 40, top: 560, width: 1000, height: 760 }, enterAt: 11.64,
+          chat: { name: "Дана", attach: { at: 12.5, build: (b) => RSI.ui.cover(b, { kind: "dark", title: "исходник", size: 22 }), dur: "0:48" },
+                  prompt: "Расшифруй и убери паузы", typeAt: 12.62 },
+          cameraFrom: { rotationY: -8, rotationX: 4 },
+          camera: [{ at: 11.9, dur: 0.6, scale: 2.1, x: 250, y: -40, rx: 0, ry: 0 },
+                   { at: 13.0, dur: 0.5, scale: 1, x: 0, y: -330 }],
+          list: { top: 1090, items: [{ text: "расшифровать", at: 13.34 }, { text: "убрать паузы", at: 14.24 }, { text: "подготовить\nвертикальный кадр", at: 15.26 }] } }, tl, 11.6);
+
+        /* s6 · cards — light page: dark-red big word, then the dark card stack (labels overlap the cards), centred glide. */
+        L.cards($("s6"), { handle: H, words: W([["по расшифровке", 16.88]]),
+          items: [
+            { label: "тема", at: 18.22, title: "Тема", lines: ["Как HR-команде снимать рилсы без монтажёра", "Рутину забирает ИИ: расшифровка, план, сборка"] },
+            { label: "хук", at: 18.84, title: "Хук (0–2 секунды)", lines: ["«Рилс за 10 минут — без монтажёра»", "Сразу выгода и понятный результат"] },
+            { label: "формат", at: 19.12, title: "Формат", lines: ["Экран + говорящая голова, 25–30 секунд", "Крупные слова на красной странице"] },
+          ] }, tl, 16.8);
+
+        /* s7 · split — page top half (cover grid → logo link Link HR ↔ AI), head bottom half, captions on the seam. */
+        L.split($("s7"), { footage: HEAD,
+          top: (cam, tl, at) => {
+            const g = RSI.grid(cam, { items: ["план", "хук", "стиль", "кадр", "ритм", "cta"].map((t, i) => cover(i % 2 ? "dark" : "red", t)),
+              cols: 3, cw: 180, ch: 320, px: 270, py: 400, top: 120, at: 19.8, stagger: 0.08 }, tl, at);
+            RSI.ft(tl, g, { opacity: 1 }, { opacity: 0.25, duration: 0.2 }, 21.4);
+            return RSI.logos(cam, { a: BRAND_TILE, b: AI_TILE, cy: 480, at: 21.46 }, tl, 21.46);
+          },
+          words: W([["ты остаёшься", 19.84], ["в кадре", 20.46], ["а рутину", 21.1], ["забирает ИИ", 21.46]]) }, tl, 19.76);
+
+        /* s8 · phone — neutral app screen recording (pipeline steps tick off) + one bold word above the phone. */
+        L.phone($("s8"), { handle: H, cy: 960, height: 1240, wordY: 250,
+          content: { build: (scr) => RSI.ui.app(scr, { title: "Схема · Link HR",
+            rows: [{ label: "Референсы", sub: "5 роликов", color: "#C8101A", ic: "1" }, { label: "Стиль", sub: "палитра, шрифты, титры", color: "#5B5BD6", ic: "2" },
+                   { label: "Расшифровка", sub: "без пауз", color: "#2E8B57", ic: "3" }, { label: "План сцен", sub: "голова · экран · слова", color: "#C77A12", ic: "4" },
+                   { label: "Монтаж", sub: "9:16 · 27 c", color: "#333", ic: "5" }],
+            taps: [{ i: 0, at: 22.28 }, { i: 2, at: 22.72 }, { i: 4, at: 23.2 }],
+            checks: [{ i: 0, at: 22.32 }, { i: 1, at: 22.52 }, { i: 2, at: 22.74 }, { i: 3, at: 22.96 }, { i: 4, at: 23.22 }] }, tl) },
+          words: W([["хочешь", 22.26], ["такую", 22.7], ["схему?", 22.92]]) }, tl, 22.16);
+
+        /* s9 · cta — head + small captions → the orange keyword in quotes, held to the last frame. */
+        L.cta($("s9"), { footage: HEAD,
+          words: [{ w: "пиши", at: 23.74 }, { w: "в комментариях", at: 24.02 }, { w: "слово", at: 24.66 }, { w: "схема", at: 24.88, key: true }] }, tl, 23.66);
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

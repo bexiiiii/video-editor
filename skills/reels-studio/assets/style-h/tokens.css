@@ -1,0 +1,134 @@
+/* reels-studio · Style H "Before/After Edit" — design tokens (all scoped to .rsh)
+ * Frame 1080×1920. Numbers measured on the reference's edited reel (teardowns/style-h/smirnov_ads.md §2–§6);
+ * the reference shows the edit inside a 540×960 card, so every px here = card px × 2.
+ *
+ * FONTS (Google Fonts; every face ships cyrillic-ext → Kazakh ә ғ қ ң ө ұ ү һ і, + latin-ext → Uzbek oʻ gʻ):
+ *   - grotesk = Inter Tight — 400 for lead words (ref: Helvetica-Neue-Regular class, tight), 800 for the BIG word
+ *               (ref: Helvetica-Neue-Heavy class set at ≈ −0.065 em so letters touch).
+ *   - script  = Great Vibes 400 — pointed-pen copperplate accent word in the accent colour (ref: thin calligraphic
+ *               script with long swashes, "своего", "монтирует", "всего"). Its Google cyrillic-ext file does NOT carry
+ *               ә ғ қ ң ө ұ ү һ (render-verified; only І і): a script word containing them switches WHOLE to
+ *               Bad Script 400 (thin handwriting, full Kazakh, render-verified) via `.rsh-script.kk` — never mixed glyphs.
+ * The brand may replace only --rsh-font (grotesk). The script face is the style's signature and stays.
+ *
+ * BASE: real talking-head footage (warm wall, subject lower 60 %) + white statement pages. Without footage a
+ * labelled neutral slot. Never a drawn person.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Great+Vibes&family=Bad+Script&display=block");
+
+.rsh {
+  /* ---------- type ---------- */
+  --rsh-font: "Inter Tight", "Arimo", system-ui, sans-serif;
+  --rsh-script-font: "Great Vibes", "Bad Script", cursive;
+  --rsh-script-kk: "Bad Script", "Caveat", cursive;   /* Kazakh-letter words (ә ғ қ ң ө ұ ү һ) */
+  --rsh-track-bold: -0.065em;      /* big word: letters touch (ref "монтажёра." 900 px for 9 letters at x-height 92) */
+  --rsh-track-lead: -0.035em;      /* lead words ("Я уволил", cap 38 px) */
+
+  /* ---------- colours (sampled, teardown §3.2) — accent theme "red" (default) ---------- */
+  --rsh-ink: #222528;              /* big word + price */
+  --rsh-lead: #1F1B19;             /* lead words */
+  --rsh-ink-ghost: #A9ABAE;        /* big word's first frames (it arrives grey, settles dark) */
+  --rsh-accent: #E51828;           /* square period, crosses, progress blocks, caption chips */
+  --rsh-script: #C2273A;           /* script word (a touch deeper than the accent — thin strokes read lighter) */
+  --rsh-blob: #F5CBCC;             /* soft corner glow on the white page */
+  --rsh-accent-pale: #F59AA0;      /* second caption-chip tone in the editor mock */
+  --rsh-bar-bg: #1B1C1C;           /* progress pill */
+  --rsh-bar-empty: #3A2224;        /* unfilled block (blue theme: #1B343F) */
+  --rsh-page: #F9F9F9;             /* white statement page */
+  --rsh-card-dark: #0E0F12;        /* dark title cards in the list layout */
+  --rsh-bloom: rgba(255, 255, 255, .62); /* white haze behind a stack on footage */
+
+  /* ---------- geometry ---------- */
+  --rsh-radius-frame: 44px;        /* framed video on the white page (ref card px 22) */
+  --rsh-radius-tile: 40px;         /* icon tile */
+}
+/* accent theme "blue" (2nd reference): RSH.theme(el, 'blue') sets the same variables */
+.rsh.rsh-blue {
+  --rsh-accent: #2EAEFC; --rsh-script: #5DA7D3; --rsh-blob: #CFE6F7; --rsh-accent-pale: #9ED6FB; --rsh-bar-empty: #1B343F;
+}
+
+/* ---------- layers ---------- */
+.rsh-layer { position: absolute; inset: 0; overflow: hidden; }
+.rsh-page { background: var(--rsh-page); }
+.rsh-blobs { position: absolute; inset: 0; pointer-events: none; }
+.rsh-blob { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--rsh-blob) 0%, transparent 100%); }
+
+/* ---------- media (footage / framed video / slot) ---------- */
+.rsh-media { position: absolute; overflow: hidden; background: #CFD0D3; }
+.rsh-media > video, .rsh-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.rsh-slot { position: absolute; inset: 0; background: linear-gradient(180deg, #E4E5E8 0%, #D5D6D9 55%, #B9A58E 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 22%;
+  font-family: var(--rsh-font); color: #6B6E73; }
+.rsh-slot b { font-weight: 700; font-size: 44px; letter-spacing: -0.02em; border: 3px dashed #9A9DA2; border-radius: 28px; padding: 18px 34px; }
+.rsh-slot i { font-style: normal; font-size: 28px; margin-top: 16px; opacity: .8; }
+.rsh-media.small .rsh-slot { padding-bottom: 0; justify-content: center; }
+.rsh-media.small .rsh-slot b { font-size: 26px; padding: 10px 18px; border-width: 2px; border-radius: 16px; }
+.rsh-media.small .rsh-slot i { font-size: 18px; margin-top: 8px; }
+
+/* ---------- kinetic stack ---------- */
+.rsh-stack { position: absolute; inset: 0; pointer-events: none; }
+.rsh-bloom { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--rsh-bloom) 0%, rgba(255,255,255,.28) 55%, transparent 100%); }
+.rsh-line { position: absolute; left: 0; width: 100%; text-align: center; white-space: nowrap; line-height: 1; }
+.rsh-lead { font-family: var(--rsh-font); font-weight: 400; color: var(--rsh-lead); letter-spacing: var(--rsh-track-lead); }
+.rsh-lead .c { display: inline-block; white-space: pre; }
+.rsh-caret { position: absolute; width: 5px; background: var(--rsh-accent); border-radius: 2px; }
+.rsh-script { font-family: var(--rsh-script-font); font-weight: 400; color: var(--rsh-script); letter-spacing: 0; }
+.rsh-script.kk .w { font-family: var(--rsh-script-kk); font-size: .74em; letter-spacing: -0.01em; }
+.rsh-script .tag { font-family: var(--rsh-font); color: var(--rsh-lead); letter-spacing: var(--rsh-track-lead); }
+.rsh-bold { font-family: var(--rsh-font); font-weight: 800; color: var(--rsh-ink); letter-spacing: var(--rsh-track-bold); }
+.rsh-bold .w, .rsh-script .w { display: inline-block; }
+.rsh-dot { display: inline-block; width: .17em; height: .17em; background: var(--rsh-accent); margin-left: .035em; vertical-align: baseline; }
+.rsh-streak { position: absolute; height: 3px; border-radius: 2px; background: linear-gradient(90deg, transparent, #fff 60%, rgba(255,255,255,.2)); }
+
+/* ---------- decorations ---------- */
+.rsh-mark { position: absolute; }
+.rsh-mark line { stroke: var(--rsh-accent); stroke-linecap: round; }
+.rsh-bubble { position: absolute; border-radius: 50%; border: 4px solid rgba(255,255,255,.95); box-shadow: 0 0 10px rgba(255,255,255,.5); }
+.rsh-tile { position: absolute; border-radius: var(--rsh-radius-tile); background: linear-gradient(180deg, #FFFFFF 0%, #ECECEE 100%);
+  box-shadow: 0 14px 34px rgba(0,0,0,.16), inset 0 2px 0 rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center;
+  font-family: var(--rsh-font); }
+.rsh-tile .fn { font-size: 72px; font-weight: 500; color: #1D1D1F; letter-spacing: -0.02em; }
+.rsh-tile .led { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--rsh-accent); top: 22px; right: 24px; box-shadow: 0 0 10px var(--rsh-accent); }
+.rsh-cursor { position: absolute; width: 64px; height: 64px; }
+.rsh-phone { position: absolute; border: 4px solid rgba(255,255,255,.88); background: rgba(255,255,255,.14); box-shadow: 0 0 0 1px rgba(0,0,0,.05), inset 0 0 40px rgba(255,255,255,.18); }
+.rsh-notch { position: absolute; left: 50%; margin-left: -75px; width: 150px; height: 34px; border-radius: 17px; background: #1C1C1E; }
+
+/* ---------- progress bar ---------- */
+.rsh-bar { position: absolute; background: var(--rsh-bar-bg); border-radius: 32px; display: flex; align-items: center; justify-content: center; gap: 20px;
+  box-shadow: 0 10px 26px rgba(0,0,0,.22); }
+.rsh-block { width: 80px; height: 80px; border-radius: 16px; background: var(--rsh-bar-empty); position: relative; overflow: hidden; }
+.rsh-block i { position: absolute; inset: 0; background: var(--rsh-accent); border-radius: 16px; }
+
+/* ---------- editor UI mock ---------- */
+.rsh-panel { position: absolute; background: #FFFFFF; border-radius: 26px; box-shadow: 0 12px 34px rgba(0,0,0,.10); }
+.rsh-chip { position: absolute; font-family: var(--rsh-font); font-weight: 500; font-size: 22px; color: #1D1D1F; background: #FFFFFF;
+  border-radius: 24px; box-shadow: 0 6px 18px rgba(0,0,0,.08); display: flex; align-items: center; justify-content: center; }
+.rsh-tool { position: absolute; background: #FFFFFF; border-radius: 34px; box-shadow: 0 8px 22px rgba(0,0,0,.10); }
+.rsh-tool .ic { position: absolute; isolation: isolate; left: 0; width: 100%; height: 66px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--rsh-font); font-size: 32px; font-weight: 700; color: #1D1D1F; }
+.rsh-tool .ic.on { color: #fff; }
+.rsh-tool .ic.on::before { content: ""; position: absolute; width: 58px; height: 58px; border-radius: 50%; background: var(--rsh-accent); z-index: 0; }
+.rsh-tool .ic.on > span { position: relative; z-index: 1; }
+.rsh-thumb { position: absolute; border-radius: 8px; overflow: hidden; background: linear-gradient(180deg, #E1E2E5, #C9B79F); }
+.rsh-cap { position: absolute; border-radius: 9px; background: var(--rsh-accent); transform-origin: left center; }
+.rsh-cap.pale { background: var(--rsh-accent-pale); }
+.rsh-wave { position: absolute; width: 4px; border-radius: 2px; background: #B9BBC0; }
+.rsh-playhead { position: absolute; width: 4px; background: #1D1D1F; border-radius: 2px; }
+.rsh-playhead::before { content: ""; position: absolute; left: -7px; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: #1D1D1F; }
+.rsh-pchip { position: absolute; font-family: var(--rsh-font); font-weight: 800; color: #fff; background: var(--rsh-accent); border-radius: 8px; padding: 6px 12px; font-size: 22px; letter-spacing: -0.02em; }
+.rsh-glass { position: absolute; border-radius: 36px; background: rgba(255,255,255,.78); border: 2px solid rgba(255,255,255,.95);
+  box-shadow: 0 16px 40px rgba(0,0,0,.12), 0 0 0 8px rgba(255,255,255,.18); }
+.rsh-seg { position: absolute; border-radius: 12px; background: var(--rsh-accent); }
+.rsh-seg.pale { background: var(--rsh-accent-pale); opacity: .7; }
+
+/* ---------- counter / grid / list ---------- */
+.rsh-num { position: absolute; left: 0; width: 100%; text-align: center; font-family: var(--rsh-font); font-weight: 800; color: var(--rsh-ink);
+  letter-spacing: -0.06em; line-height: 1; text-shadow: -5px 5px 0 var(--rsh-accent), 0 0 26px rgba(0,0,0,.08); }
+.rsh-grid { position: absolute; left: 0; width: 100%; transform-origin: 50% 0%; }
+.rsh-gtile { position: absolute; border-radius: 10px; overflow: hidden; background: linear-gradient(180deg, #E3E4E7 0%, #CDCED1 60%, #B9A58E 100%); box-shadow: 0 2px 6px rgba(0,0,0,.10); }
+.rsh-dcard { position: absolute; border-radius: 36px; overflow: hidden; background: var(--rsh-card-dark);
+  font-family: var(--rsh-font); font-weight: 900; text-transform: uppercase; text-align: center; letter-spacing: -0.03em; line-height: .92; }
+.rsh-dcard::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 90% at 50% 110%, color-mix(in srgb, var(--rsh-accent) 38%, transparent), transparent 70%); }
+.rsh-dcard .t1 { position: absolute; left: 0; width: 100%; color: var(--rsh-accent); }
+.rsh-dcard .t2 { position: absolute; left: 0; width: 100%; color: #FFFFFF; }
+.rsh-dcard .sub { position: absolute; left: 0; width: 100%; font-weight: 700; font-size: 20px; letter-spacing: .04em; color: var(--rsh-accent); line-height: 1; }

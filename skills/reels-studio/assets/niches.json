@@ -21,7 +21,9 @@
           {"id": "E", "why": "Scores, deadlines and rule changes are news + numbers — E's cover/data cards and literal captions are made for it."},
           {"id": "B", "why": "Step-by-step study tips and lists read clearly as iOS cards with literal words."},
           {"id": "D", "why": "A teacher on camera builds trust; keyword headlines keep the key rule on screen."},
-          {"id": "G", "why": "A teacher's calm selfie explanation with the key term as an editorial stack (one emphasised word per sentence) — cheap to film, reads like a study note."}
+          {"id": "G", "why": "A teacher's calm selfie explanation with the key term as an editorial stack (one emphasised word per sentence) — cheap to film, reads like a study note."},
+          {"id": "H", "why": "Course / intensive announcements: price reveal, lesson count and a programme list as dark cards, with the teacher's face in every page."},
+          {"id": "I", "why": "Tutorials on digital tools and study apps: screens + push-ins make each step readable on a phone."}
         ],
         "avoid": [
           {"id": "C", "why": "Whips and 3D spectacle compete with dense study content; spend the budget on real score screenshots instead."}
@@ -65,7 +67,9 @@
         "recommended": [
           {"id": "B", "why": "Lesson UI, modules and progress are literally app screens — B's iOS cards and iPhone proof show the product honestly."},
           {"id": "C", "why": "For course launches: 3D hero moments for the promise, UI scenes for the real platform."},
-          {"id": "D", "why": "The author's face sells the course; 3D keywords keep the structure visible."}
+          {"id": "D", "why": "The author's face sells the course; 3D keywords keep the structure visible."},
+          {"id": "H", "why": "Course offers are before/after promises — price on a white page, the editing-app demo and a lesson list sell the programme while the author stays on screen."},
+          {"id": "I", "why": "Courses that teach software or workflows: step-by-step tutorial pace on real screens with a short face block."}
         ],
         "avoid": [
           {"id": "E", "why": "News framing reads as reporting, not an offer — use it only for a real cohort-results report."}
@@ -113,7 +117,9 @@
         ],
         "avoid": [
           {"id": "A", "why": "Voice-only faceless 3D can't make food look edible; generated dishes look fake."},
-          {"id": "E", "why": "A cold white news page kills appetite."}
+          {"id": "E", "why": "A cold white news page kills appetite."},
+          {"id": "H", "why": "Needs light footage and an offer page; evening / moody restaurant shoots kill the dark type."},
+          {"id": "I", "why": "Food needs product visuals, not UI screens."}
         ]
       },
       "palette": {"accent": "#C8452A", "accent2": "#F2C14E", "mood": "paprika + saffron, warm and appetising", "contrast": "paprika reads on light and dark; saffron is a fill under ink (price pills, highlights)"},
@@ -158,7 +164,8 @@
         ],
         "avoid": [
           {"id": "A", "why": "Faceless 3D can't sell taste; generated cakes look plastic."},
-          {"id": "E", "why": "Editorial news page is too dry for a treat."}
+          {"id": "E", "why": "Editorial news page is too dry for a treat."},
+          {"id": "I", "why": "Cakes need real product visuals, not UI screens."}
         ]
       },
       "palette": {"accent": "#A0522D", "accent2": "#F3D9B1", "mood": "cinnamon crust + cream", "contrast": "cinnamon reads on light and dark; cream is a fill under ink"},
@@ -199,11 +206,13 @@
         "recommended": [
           {"id": "D", "why": "The master on camera = trust; keyword headlines name the procedure while the face stays the brand."},
           {"id": "B", "why": "Price lists, procedure steps and consented before/after in compare layouts read cleanly as iOS cards."},
-          {"id": "C", "why": "New-service launches: elegant 3D product moments + UI booking cards."}
+          {"id": "C", "why": "New-service launches: elegant 3D product moments + UI booking cards."},
+          {"id": "H", "why": "Service + price offers (packages, before/after results) on light salon footage; the accent recolours to the brand."}
         ],
         "avoid": [
           {"id": "E", "why": "News/data page is cold for a sensory, personal service."},
-          {"id": "A", "why": "No faces may be generated, so faceless 3D can't show results; use it only for skincare explainers."}
+          {"id": "A", "why": "No faces may be generated, so faceless 3D can't show results; use it only for skincare explainers."},
+          {"id": "I", "why": "Results need real before/after visuals, not UI screens."}
         ]
       },
       "palette": {"accent": "#B2456E", "accent2": "#E9C9B8", "mood": "berry + nude, refined rather than candy pink", "contrast": "berry reads on light and dark; nude is a fill under ink"},
@@ -247,7 +256,8 @@
           {"id": "E", "why": "Health statistics and 'what changed' explainers with sources on screen."}
         ],
         "avoid": [
-          {"id": "C", "why": "Whips, glitches and glossy spectacle read as hype for health — trust drops."}
+          {"id": "C", "why": "Whips, glitches and glossy spectacle read as hype for health — trust drops."},
+          {"id": "I", "why": "Fast beat-driven screen tutorials feel careless for medical topics."}
         ]
       },
       "palette": {"accent": "#0B7A75", "accent2": "#9ED8DB", "mood": "clinical teal + soft aqua; calm, not hospital-cold", "contrast": "teal reads on light and dark; aqua is a fill under ink. No red-cross red (protected emblem)."},
@@ -376,7 +386,8 @@
         "recommended": [
           {"id": "C", "why": "3D architectural objects for the vision + UI cards for prices, layouts and mortgage terms."},
           {"id": "E", "why": "Price per m², market data and 'what changed' explainers with sources."},
-          {"id": "B", "why": "Checklists (what to ask the developer), layouts and payment plans as iOS cards."}
+          {"id": "B", "why": "Checklists (what to ask the developer), layouts and payment plans as iOS cards."},
+          {"id": "H", "why": "Offer reels only: price / payment terms on a white page and the included features as dark cards, the agent on light footage."}
         ],
         "avoid": [
           {"id": "A", "why": "Voice-only 3D can't show the real building or floor plan; fine only for abstract mortgage explainers."}
@@ -464,8 +475,10 @@
       "styles": {
         "recommended": [
           {"id": "C", "why": "Product promos: cinematic 3D for the pain/promise, real UI scenes for the product."},
+          {"id": "I", "why": "Product demo grammar: real UI in window / phone / chat mockups with push-ins, step diagrams and a logo link for integrations — the reference niche (AI tools, automation, HR-tech platforms)."},
           {"id": "B", "why": "Feature tutorials and objection handling: iPhone proof, glove taps, chat bubbles on real screens."},
-          {"id": "A", "why": "Faceless tech/AI explainers are A's home turf; strong keywords + 3D metaphors."}
+          {"id": "A", "why": "Faceless tech/AI explainers are A's home turf; strong keywords + 3D metaphors."},
+          {"id": "H", "why": "The editor-UI page, progress bar and counter turn a founder's talking head into a product demo without screen-recording."}
         ],
         "avoid": []
       },
@@ -508,7 +521,8 @@
           {"id": "E", "why": "Rates, inflation and 'what changed' explainers with sources — sober data cards build trust."},
           {"id": "B", "why": "Calm iOS cards: calculators, step-by-step app flows, myth vs fact."},
           {"id": "A", "why": "Voice-only, faceless concept explainers (what is a deposit, how compound interest works)."},
-          {"id": "F", "why": "An advisor on camera turns each point into a big kinetic phrase (\"2 options\", the debt amount) with calm flat inserts — trust of a face, clarity of type, no 3D hype."}
+          {"id": "F", "why": "An advisor on camera turns each point into a big kinetic phrase (\"2 options\", the debt amount) with calm flat inserts — trust of a face, clarity of type, no 3D hype."},
+          {"id": "H", "why": "Offer reels only: the rate or price on a white page, the steps as dark cards, the expert on light footage."}
         ],
         "avoid": [
           {"id": "C", "why": "Whips, glitches and 3D spectacle read as hype — dangerous for money topics."}
@@ -552,7 +566,8 @@
         "recommended": [
           {"id": "C", "why": "The product as a 3D hero + UI cards for price, reviews and listing — strong for product promos."},
           {"id": "B", "why": "Seller tips, listing checklists and real stats screenshots as iOS cards."},
-          {"id": "A", "why": "Faceless explainers of seller tactics with punchy keywords."}
+          {"id": "A", "why": "Faceless explainers of seller tactics with punchy keywords."},
+          {"id": "H", "why": "Offer + price + feature list on white pages, the seller on camera — clean, no meme SFX."}
         ],
         "avoid": []
       },
@@ -596,7 +611,9 @@
           {"id": "B", "why": "The reference look for experts (iOS keynote): literal words, profile-card CTA, chat objections."},
           {"id": "C", "why": "Talking head at hook/CTA with cinematic 3D + UI between — for launches and big ideas."},
           {"id": "F", "why": "Footage-first: the expert's face with two-framing cuts, small captions and poster-like kinetic words on key phrases — premium without graphics overload."},
-          {"id": "G", "why": "Values / mindset talks filmed as a phone selfie: every sentence becomes an editorial stack with one emphasised word in a meaning-coded treatment (value yellow, warm pink glow, reflective serif, red warning)."}
+          {"id": "G", "why": "Values / mindset talks filmed as a phone selfie: every sentence becomes an editorial stack with one emphasised word in a meaning-coded treatment (value yellow, warm pink glow, reflective serif, red warning)."},
+          {"id": "H", "why": "Expert services and mini-courses: one-word punchlines in a heavy grotesk with a hand-written accent read premium and stay legible."},
+          {"id": "I", "why": "Marketers, SMM and agency owners: the content workflow on screen (reel grids, analysis cards) with short head blocks and a CTA keyword."}
         ],
         "avoid": [
           {"id": "A", "why": "Faceless hides the person the brand is built on; use only for a side explainer series."}
@@ -732,7 +749,9 @@
         ],
         "avoid": [
           {"id": "A", "why": "Glossy 3D toys and keyword punchlines trivialise sacred topics."},
-          {"id": "C", "why": "Whips, portals and cinematic spectacle clash with a reflective tone."}
+          {"id": "C", "why": "Whips, portals and cinematic spectacle clash with a reflective tone."},
+          {"id": "H", "why": "Sales-ad grammar (price pages, punchline stacks) is wrong for faith talks."},
+          {"id": "I", "why": "Fast screen-tutorial grammar with a sub-heavy beat is wrong for reflective faith talks."}
         ]
       },
       "palette": {"accent": "#2E8B6E", "accent2": "#E9D58A", "mood": "deep green + warm parchment gold — calm, traditional, never flashy", "contrast": "green reads on light and dark pages; gold is a fill under ink"},

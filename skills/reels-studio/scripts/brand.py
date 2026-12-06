@@ -7,7 +7,7 @@
   add --check to print the report without writing files.
 
 What it does (references/branding.md is the spec):
-  * derives every brand-overridable token of the style's packs (A/D → a, B → b, C → a+b+c, E → e, F → f, G → g) from 1–2 brand
+  * derives every brand-overridable token of the style's packs (A/D → a, B → b, C → a+b+c, E → e, F → f, G → g, H → h, I → i) from 1–2 brand
     colours with OKLCH math: the stock ramp of each token family (e.g. A's 3D bookmark #1E8BFF → #7CCBFF/#0A4FD0…,
     E's gold #E89E0C → #C9822E → #A8672C, B's blue takeover #1C86FD → #0D4C90) is re-based onto the brand colour by
     transferring each stop's OKLCH offset (ΔL, C ratio, Δh) — so ramps keep the style's shading, only the hue changes;
@@ -420,19 +420,70 @@ def pack_g(br: dict, R: Report):
     return css, js
 
 
-PACKS = {"a": pack_a, "b": pack_b, "c": pack_c, "e": pack_e, "f": pack_f, "g": pack_g}
-STYLE_PACKS = {"a": ["a"], "b": ["b"], "c": ["a", "b", "c"], "d": ["a"], "e": ["e"], "f": ["f"], "g": ["g"]}
+def pack_h(br: dict, R: Report):
+    """Style H: ONE accent drives the square period, crosses, progress blocks, caption chips, card titles and the
+    script word; the page glow / pale chip / empty block are derived from it. Text stays #222528 (never brand)."""
+    acc = br["accent"]
+    a = R.fit("h.accent (period, crosses, bar on light footage/page)", acc,
+              [("H page", "#F9F9F9"), ("H wall", "#E1E2E5")], 3.0, "graphic")
+    L, C, H = rgb_to_oklch(parse_hex(a))
+    script = R.fit("h.script (thin script word on the wall)", lch_hex(max(0.42, L - 0.08), C * 0.9, H),
+                   [("H wall", "#E1E2E5"), ("H page", "#F9F9F9")], 4.5, "display text")   # thin strokes need more contrast
+    blob = lch_hex(0.88, min(C * 0.35, 0.06), H)        # stock #F5CBCC ≈ L .88
+    pale = lch_hex(0.76, min(C * 0.6, 0.12), H)         # stock #F59AA0
+    empty = lch_hex(0.26, min(C * 0.25, 0.04), H)       # stock #3A2224
+    rules = {"--rsh-accent": a, "--rsh-script": script, "--rsh-blob": blob, "--rsh-accent-pale": pale, "--rsh-bar-empty": empty}
+    css = [".rsh { " + " ".join(f"{k}: {v};" for k, v in rules.items()) + " }"]
+    return css, {"accent": a, "script": script, "blob": blob, "pale": pale, "empty": empty}
+
+
+def pack_i(br: dict, R: Report):
+    """Style I: brand accent → title band / row bars / list accents; the crimson page may be re-based onto a dark
+    brand red only (keeps the style's identity); white display text must keep ≥ 7:1 on the page centre.
+    Fixed (never branded): CTA orange gradient, light page #FAECEB, ink #710002, card #111111, grid alphas."""
+    acc, acc2 = br["accent"], br.get("accent2")
+    rules, js = {}, {}
+    # bars/accents sit on the light page (UI ≥ 3:1); the title band is a box under white 80 px words (large ≥ 3:1) —
+    # it is not checked against the crimson page (the stock #C8101A band on #880B0D is a tonal box by design)
+    band = R.fit("i.accent (row bars on the light page)", acc, [("I light page", "#FAECEB")], UI, "ui")
+    band, _ = R.on_accent("i.title band (white words)", band, LARGE, max_dl=0.3)
+    rules["--rsi-accent"] = band
+    js["accent"] = band
+    if acc2:   # optional page re-base (only when accent2 is a red/burgundy hue, 345°–25°)
+        L, C, H = rgb_to_oklch(parse_hex(acc2))
+        if H >= 345 or H <= 25:
+            hi, mid, lo, edge = (lch_hex(0.42, min(C, .17), H), lch_hex(0.37, min(C, .15), H),
+                                 lch_hex(0.31, min(C, .13), H), lch_hex(0.28, min(C, .12), H))
+            for n, c in (("I page centre", hi), ("I page", mid)):
+                R.checks.append({"token": "i.display (white on the re-based page)", "role": "display text", "fg": "#FFFFFF",
+                                 "bg": c, "bg_name": n, "ratio": round(contrast("#FFFFFF", c), 2), "min": 7.0,
+                                 "ok": contrast("#FFFFFF", c) + 1e-9 >= 7.0})
+            rules.update({"--rsi-red-hi": hi, "--rsi-red-mid": mid, "--rsi-red-lo": lo, "--rsi-red-edge": edge})
+            js.update({"redHi": hi, "red": mid})
+        else:
+            R.warnings.append(f"i: accent2 {acc2} is not a red/burgundy hue (h {H:.0f}°) — crimson page kept")
+    css = [".rsi { " + " ".join(f"{k}: {v};" for k, v in rules.items()) + " }"]
+    return css, js
+
+
+PACKS = {"a": pack_a, "b": pack_b, "c": pack_c, "e": pack_e, "f": pack_f, "g": pack_g, "h": pack_h, "i": pack_i}
+STYLE_PACKS = {"a": ["a"], "b": ["b"], "c": ["a", "b", "c"], "d": ["a"], "e": ["e"], "f": ["f"], "g": ["g"],
+               "h": ["h"], "i": ["i"]}
 
 # CSS font variables per pack (display/accent/caption faces that define a style's signature stay fixed)
 FONT_VARS = {"a": (":root", ["--rsa-font"]), "b": (":root", ["--rsb-font"]), "c": (":root", ["--rsc-font"]),
              "e": (".rse", ["--rse-font"]), "f": (".rsf", ["--rsf-font"]),
-             "g": (".rsg", ["--rsg-font"])}   # G: only the grotesk; the serif treatment face stays fixed
+             "g": (".rsg", ["--rsg-font"]),   # G: only the grotesk; the serif treatment face stays fixed
+             "h": (".rsh", ["--rsh-font"]),   # H: only the grotesk; Great Vibes / Bad Script script stays fixed
+             "i": (".rsi", ["--rsi-sans"])}   # I: caption/UI sans; the squeezed display face + serif greeting stay fixed
 STOCK_FONT = {"--rsa-font": '"Google Sans Flex", "Google Sans", "Onest", "Manrope", sans-serif',
               "--rsb-font": '"Inter", "SF Pro Display", system-ui, sans-serif',
               "--rsc-font": '"Inter", "SF Pro Display", system-ui, sans-serif',
               "--rse-font": '"Inter", "SF Pro Display", system-ui, sans-serif',
               "--rsf-font": '"RSF Kinetic A", "Montserrat", system-ui, sans-serif',
-              "--rsg-font": '"Inter Tight", "Arimo", system-ui, sans-serif'}
+              "--rsg-font": '"Inter Tight", "Arimo", system-ui, sans-serif',
+              "--rsh-font": '"Inter Tight", "Arimo", system-ui, sans-serif',
+              "--rsi-sans": '"Inter Tight", "Arimo", system-ui, sans-serif'}
 
 # ───────────────────────────── fonts ─────────────────────────────
 

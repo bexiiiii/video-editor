@@ -26,6 +26,10 @@ Frame 1080×1920. Reels UI covers the top ~12 % and the bottom ~18 %, so the **l
 | `head` | full-frame talking head (real footage only) | hook / CTA / emphasis |
 | `head-side` | talking head + one component in the chest band (y 880–1460) beside or below the face | head_overlay mode |
 
+Styles H and I map their own layout ids onto this catalogue: H `RSH.layout.*` (`head`/`headKinetic`/`cta` = `head`,
+`statementCard` = `statement` + `media`, `uiDemo` = `media`, `number` = `number`, `list` = `list`; ≥ 4 per 20 s,
+`style-h.md` §5) and I `RSI.layout.*` (mapping table in `style-i.md` §5; `statement` may repeat back to back).
+
 ## 3. Variety rules (director must obey; QA enforces)
 - No two consecutive scenes with the same `layout`. One layout ≤ 30 % of scenes.
 - A component type is not reused within 3 scenes; ≥ 5 distinct component types in videos with ≥ 8 scenes; ≥ 4 distinct layouts per video.

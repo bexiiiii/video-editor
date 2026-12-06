@@ -43,6 +43,11 @@ edit/cuts.json punch_ins may carry "drift" (slow linear zoom inside a segment).
 Style G ("Editorial Selfie") is a hard-cut style too; its caption track is NOT a subtitle line but editorial stacks
 (lead words + one director-marked emphasis word with a treatment, scenes[].emphasis — contracts.md → "Style G
 emphasis"), rendered by RSG.captionTrack inside an async build (await RSG.ready()) before the timeline registers.
+Style H ("Before/After Edit") is a hard-cut style (shrink / expand / morph are drawn inside the incoming clip); its
+caption track is one kinetic triple stack per phrase (lead typed / script word / BIG + square period, contracts.md →
+"Style H emphasis"), rendered by RSH.captionTrack after await RSH.ready(); page colour #F9F9F9.
+Style I ("Red Product Demo") is a hard-cut style; its caption track is small lowercase head captions with the final
+CTA keyword (brief.cta_keyword) in orange, rendered by RSI.captionTrack after await RSI.ready().
 
 Captions (talking-head modes, brief.captions auto|all|off): scripts/captions.py turns audio/transcript.json into
 1–4-word phrases; they are rendered as ONE root-level layer (#rs-captions, z 900) with per-word reveals ending at
@@ -73,8 +78,9 @@ import captions  # noqa: E402  (scripts/captions.py — caption track planner)
 
 # ---- cross-layer transitions (head ↔ motion, motion ↔ motion without a scene-owned transition)
 OV_MIN, OV_MAX, OV_DEFAULT = 0.35, 0.6, 0.45
-TX_DEFAULT = {"a": "blur-drift", "d": "blur-drift", "b": "dissolve", "c": "dissolve", "e": "blur-swap", "f": "cut", "g": "cut"}
-HARD_CUT_STYLES = ("f", "g")   # styles whose default boundary is a hard cut (no transition drawn, no warning)
+TX_DEFAULT = {"a": "blur-drift", "d": "blur-drift", "b": "dissolve", "c": "dissolve", "e": "blur-swap", "f": "cut", "g": "cut",
+              "h": "cut", "i": "cut"}
+HARD_CUT_STYLES = ("f", "g", "h", "i")   # styles whose default boundary is a hard cut (no transition drawn, no warning)
 TX_ALIAS = {"blur": "blur-drift", "drift": "blur-drift", "blurdrift": "blur-drift", "crossfade": "dissolve",
             "fade": "dissolve", "light-orb": "portal", "orb": "portal", "swap": "blur-swap", "blurswap": "blur-swap",
             "datamosh": "dissolve", "rgb-ghost": "dissolve", "rgbghost": "dissolve", "glitch": "dissolve",
@@ -109,6 +115,12 @@ CAP_STYLE["c"] = CAP_STYLE["b"]
 # G: the caption track IS the editorial stack layer — rendered by RSG.captionTrack from captions.json (lib g.js);
 # lead words Inter Tight 700 86 px white, emphasis fitted 180–290 px with its treatment, hard swaps, per-word reveal
 CAP_STYLE["g"] = {"rsg": True}
+# H: the caption track IS the kinetic triple-stack layer (lead typed / one script word / BIG + square period) — RSH.captionTrack
+CAP_STYLE["h"] = {"rsh": True}
+# I: small head captions (Inter Tight 500 64 px lowercase, hard swaps, CTA keyword orange) — RSI.captionTrack
+CAP_STYLE["i"] = {"rsi": True}
+# runtime caption builders: style → (CAP_STYLE flag, lib global, layer class)
+CAP_RUNTIME = {"g": ("rsg", "RSG", "rs-cap-g"), "h": ("rsh", "RSH", "rs-cap-h"), "i": ("rsi", "RSI", "rs-cap-i")}
 
 
 def log(msg: str) -> None:
@@ -242,6 +254,8 @@ def main() -> None:
     # style "e" (Data News) is self-contained: pack e only (default branch below)
     # style "f" (Kinetic Talking Head) is self-contained as well: pack f only
     # style "g" (Editorial Selfie) is self-contained: pack g only; its caption track is built by RSG.captionTrack
+    # style "h" (Before/After Edit) is self-contained: pack h only; its caption track is built by RSH.captionTrack
+    # style "i" (Red Product Demo) is self-contained: pack i only; its caption track is built by RSI.captionTrack
     packs = {"c": ["a", "b", "c"], "d": ["a", "d"]}.get(style, [style])
     # technique pack assets/techniques/head-umar.{css,js} (global RSX) is always copied + loaded after the style
     # packs; it is inert unless a scene calls RSX. RSX depends on RSB, so when a scene uses it and the style does
@@ -505,11 +519,13 @@ def main() -> None:
     cap_html, cap_css, cap_lines = "", "", []
     if capres and capres.get("error"):
         warnings.append(f"captions: {capres['error']}")
-    elif capres and CAP_STYLE.get(style, {}).get("rsg"):
-        # style G: editorial stacks (one per phrase) built at runtime by RSG.captionTrack (fonts measured first)
-        cap_css = ".rs-cap-g { position: absolute; inset: 0; z-index: 900; pointer-events: none; }"
-        body.append('    <div id="rs-captions" class="rs-cap-g"></div>')
-        cap_lines.append("      RSG.captionTrack(document.getElementById(\"rs-captions\"), "
+    elif capres and style in CAP_RUNTIME and CAP_STYLE.get(style, {}).get(CAP_RUNTIME[style][0]):
+        # styles G / H / I: the caption layer is built at runtime by the pack (fonts measured first):
+        # G editorial stacks · H kinetic triple stacks (one per phrase) · I small head captions + orange CTA keyword
+        _flag, _glob, _cls = CAP_RUNTIME[style]
+        cap_css = f".{_cls} {{ position: absolute; inset: 0; z-index: 900; pointer-events: none; }}"
+        body.append(f'    <div id="rs-captions" class="{_cls}"></div>')
+        cap_lines.append(f"      {_glob}.captionTrack(document.getElementById(\"rs-captions\"), "
                          + json.dumps({"y": capres["y"], "phrases": capres["phrases"]}, ensure_ascii=False) + ", tl);")
         (comp / "captions.json").write_text(json.dumps(capres, ensure_ascii=False, indent=1))
         for w_ in capres.get("warnings") or []:
@@ -561,13 +577,15 @@ def main() -> None:
         body.append(f'    <audio id="mix" src="media/mix.wav" data-start="0" data-duration="{f3(duration)}" '
                     f'data-track-index="9" data-volume="1"></audio>')
 
-    bg = a.bg or ("#0B0D0D" if style in ("a", "c") else "#FCFCFC" if style == "e" else "#000000" if style in ("f", "g") else "#1A1A1C")
+    bg = a.bg or ("#0B0D0D" if style in ("a", "c") else "#FCFCFC" if style == "e" else "#000000" if style in ("f", "g", "i")
+                 else "#F9F9F9" if style == "h" else "#1A1A1C")
     script_tags = "\n".join(f'    <script src="{s}"></script>' for s in scripts)
     rs_caps = json.dumps({"on": bool(capres and not capres.get("error")), "y": (capres or {}).get("y"),
                           "ranges": (capres or {}).get("ranges", [])})
     tl_code = chr(10).join(tl_lines + tx_lines + cap_lines)
-    if style == "g":   # RSG measures fonts before laying out stacks → build + register after RSG.ready()
-        script_body = ("      (async function () {\n        await RSG.ready();\n        const tl = gsap.timeline({ paused: true });\n"
+    if style in ("g", "h", "i"):   # RSG / RSH / RSI measure fonts before laying out → build + register after ready()
+        ready = {"g": "RSG", "h": "RSH", "i": "RSI"}[style]
+        script_body = ("      (async function () {\n        await " + ready + ".ready();\n        const tl = gsap.timeline({ paused: true });\n"
                        + tl_code + '\n        window.__timelines["main"] = tl;\n      })();')
     else:
         script_body = '      const tl = gsap.timeline({ paused: true });\n' + tl_code + '\n      window.__timelines["main"] = tl;'

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Style H demo — Before/After Edit</title>
+    <!-- Run ./prepare.sh first: copies runtime + Style H pack into ./lib (HyperFrames forbids "../" paths).
+         Identity is the demo brand "Link HR" / "@linkhr" — never the reference creator; copy only from the
+         product's allowed facts. Footage = labelled neutral slot (never a drawn person).
+         Sound: audio.wav = macOS "Milena" voice placeholder + procedural 144 BPM bed + CC0 kit SFX, −14 LUFS
+         (built by ./make_audio.sh); word times below are that voice's ASR timings. Accent theme: red. -->
+    <link rel="stylesheet" href="lib/tokens-h.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="lib/runtime.js"></script>
+    <script src="lib/h.js"></script>
+    <style>
+      body { margin: 0; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #F9F9F9; }
+      .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- Head ↔ white page: the incoming clip carries its own shrink / expand / morph (Style H transitions).
+         Adjacent clips, no overlaps; times are absolute on the one main timeline. -->
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="24">
+      <div id="s1" class="scene clip" data-start="0" data-duration="2.45" data-track-index="1"></div>
+      <div id="s2" class="scene clip" data-start="2.45" data-duration="2.3" data-track-index="2"></div>
+      <div id="s3" class="scene clip" data-start="4.75" data-duration="1.85" data-track-index="1"></div>
+      <div id="s4" class="scene clip" data-start="6.6" data-duration="5.65" data-track-index="2"></div>
+      <div id="s5" class="scene clip" data-start="12.25" data-duration="2.15" data-track-index="1"></div>
+      <div id="s6" class="scene clip" data-start="14.4" data-duration="2.55" data-track-index="2"></div>
+      <div id="s7" class="scene clip" data-start="16.95" data-duration="3.25" data-track-index="1"></div>
+      <div id="s8" class="scene clip" data-start="20.2" data-duration="3.8" data-track-index="2"></div>
+      <audio id="mix" src="audio.wav" data-start="0" data-duration="24" data-track-index="9" data-volume="1"></audio>
+    </div>
+    <script>
+      (async function () {
+        await RSH.ready();
+        const tl = gsap.timeline({ paused: true });
+        const $ = (id) => document.getElementById(id);
+        const L = RSH.layout;
+        const HEAD = { label: "ваше видео", sub: "говорящая голова · 9:16" };
+        const W = (pairs) => pairs.map(([w, at]) => ({ w, at }));   // words with spoken onsets
+
+        /* s1 · headKinetic — hook: footage opens from defocus, lead slides in from the right with a streak,
+           script writes on, BIG word lands on its onset with the square period; crosses pop; stack blurs out. */
+        L.headKinetic($("s1"), { media: HEAD, defocus: true, stacks: [
+          { lead: { words: W([["Я", 0.12], ["больше", 0.16], ["не", 0.48], ["считаю", 0.68]]), mode: "slide", at: 0.12 },
+            script: { text: "опоздания", at: 1.0 }, bold: { text: "вручную.", at: 1.66 }, marks: true, marksAt: 0.3, until: 2.4 },
+        ] }, tl, 0);
+
+        /* s2 · headKinetic + progress bar — lead types with a caret, 5 blocks fill on the words, script writes over
+           the bar, the BIG word swaps the bar out. */
+        L.headKinetic($("s2"), { media: HEAD, stacks: [
+          { lead: { words: W([["Теперь", 2.5], ["весь", 2.76], ["табель", 3.0]]) },
+            bar: { at: 2.78, fill: [2.86, 3.0, 3.14, 3.28, 3.42], until: 3.82 },
+            script: { text: "собирает", at: 3.3 }, bold: { text: "Link HR", at: 3.82, keepCase: true }, until: 4.72 },
+        ] }, tl, 2.45);
+
+        /* s3 · statementCard — head shrinks into the rounded frame on the white page; script + tag / BIG word. */
+        L.statementCard($("s3"), { media: HEAD, enter: "shrink", stacks: [
+          { script: { text: "первые", at: 4.9, tag: { text: "7 дней", at: 5.2 } }, bold: { text: "бесплатно.", at: 5.8 }, until: 6.55 },
+        ] }, tl, 4.75);
+
+        /* s4 · uiDemo — the frame morphs into the editor preview; timeline panel, caption chips light up on the
+           words, playhead runs, cut crosses pop; two stacks swap on top. */
+        L.uiDemo($("s4"), { media: HEAD, fromRect: RSH.FRAME,
+          ui: { at: 6.7, timecode: "00:09:02", chip: { text: "опоздание", at: 10.15 }, caps: [7.3, 8.05, 10.15, 11.1, 11.6],
+                cuts: [9.7, 10.2, 11.1], play: { t0: 6.9, t1: 12.2 } },
+          stacks: [
+            { lead: { words: W([["Сотрудник", 6.7], ["отмечается", 7.26]]) }, script: { text: "с телефона", at: 7.95 }, until: 8.82 },
+            { lead: { words: W([["Система", 8.9], ["сама", 9.22], ["ставит", 9.64]]) },
+              script: { text: "опоздания,", at: 10.0, tag: { text: "смены", at: 11.08 } }, bold: { text: "штрафы.", at: 11.56 }, until: 12.2 },
+          ] }, tl, 6.6);
+
+        /* s5 · headKinetic — frame expands back to the head (blur clears); icon tile + lead / BIG; then a full stack. */
+        L.headKinetic($("s5"), { media: HEAD, from: RSH.PREVIEW, stacks: [
+          { icon: { kind: "badge", at: 12.3 }, lead: { words: W([["А", 12.32], ["самое", 12.4]]) }, bold: { text: "главное.", at: 12.66 }, until: 13.12 },
+          { lead: { words: W([["зарплата", 13.16]]) }, script: { text: "по", at: 13.6 }, bold: { text: "табелю.", at: 13.78 }, until: 14.36 },
+        ] }, tl, 12.25);
+
+        /* s6 · number — counter with the accent edge rolls 30 → 150 while the clip grid fills and zooms out. */
+        L.number($("s6"), {
+          lead: { words: W([["от", 14.48], ["30", 14.66], ["до", 15.1]]), y: 380 },
+          counter: { from: 30, to: 150, at: 14.66, dur: 1.3, y: 610, size: 230, gridTop: 760 },
+          script: { text: "сотрудников", at: 15.96, y: 720, size: 100, dx: -120 },
+        }, tl, 14.4);
+
+        /* s7 · list — framed video on top, dark title cards slide up one by one; the group re-centres. */
+        const s7 = L.list($("s7"), { media: HEAD, items: [
+          { t1: "Табель", t2: "Т-13", sub: "по отметкам с телефона", at: 17.04 },
+          { t1: "Зарплата", t2: "по табелю", sub: "видна сотруднику", at: 17.6 },
+          { t1: "Смены", t2: "и филиалы", sub: "в одном кабинете", at: 18.5 },
+        ] }, tl, 16.95);
+        tl.fromTo(s7.parts.frame, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out" }, 16.95);
+
+        /* s8 · cta — expand to the head; bubbles + "подключение за один день."; glass timeline chip + handle. */
+        L.cta($("s8"), { media: HEAD, from: { x: 116, y: 213, w: 848, h: 400, r: 44 },
+          wave: { at: 21.9, y: 170, play: { t0: 22.0, t1: 23.8 } },
+          stacks: [
+            { lead: { words: W([["Подключение", 20.28], ["за", 20.88]]) }, script: { text: "один", at: 21.0 }, bold: { text: "день.", at: 21.3 }, until: 21.86 },
+            { lead: { words: W([["пиши", 21.9], ["«+»", 22.22], ["в", 22.44]]) }, script: { text: "директ", at: 22.48 },
+              bold: { text: "@linkhr", at: 22.66, keepCase: true }, bubbles: false },
+          ] }, tl, 20.2);
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

@@ -44,6 +44,16 @@ caption track and every reveal inherit the error.
   companions or holy figures (light / silhouette / empty place only), never generate calligraphy or Arabic script of
   holy names (client-supplied and client-verified files only), keep honorifics exactly as the client writes them,
   no comic SFX or flicker on sacred words; same care for every faith. If unsure — ask the client before generating.
+- H (Before/After Edit): pick it when the brief has an **offer** (price, lessons, package) and light footage. Head
+  scenes need no scene HTML — every phrase becomes a triple stack from the caption track; mark the **BIG** word of every
+  phrase that has a point in `scenes[].emphasis` (the word before it becomes the script word; contracts.md → "Style H
+  emphasis"). Plan a white page (`kind: "motion"`) every 3–6 s: `statementCard` for the price, `uiDemo` for "how it
+  works", `number` for quantities, `list` for programme / features, `cta` at the end; ≥ 4 layouts per 20 s, never two
+  identical white pages back to back. Head is one take, no punch-ins (`edit_head.py` framing none); no whips/flashes.
+- I (Red Product Demo): head scenes `kind: "head"` (small captions from the track), page scenes `kind: "motion"` with
+  `layout` from the table in `style-i.md` §5 (55–75 % pages, a head block or `split` every 8–12 s, hook ≤ 2.8 s, CTA
+  keyword ending). Set `brief.cta_keyword`. Materials must list `screens[]` (the client's recordings/screenshots); if
+  none, plan `broll.py` screen captures of the client's product — never third-party product UI from references.
 - B: one component per beat from `components.md` (card, capsule, player, ring, counter, calendar, notification, selection highlight, typing dots, profile card…). Theme flips per chapter: light → dark → blue ("masalan / for example" moments) → light. Chapter changes advance the page dots.
 - Talking head (`head` / `head_overlay`): punch-in 1.0 ↔ 1.12 on cuts every 3–5 s; overlays only in the chest band (y 880–1460); head ↔ motion transitions come from the assembler (A/D blur-drift or whip, B/C dissolve or portal, E blur-swap). The literal caption track (`brief.captions` "auto") is added by the assembler — never plan subtitles inside scenes; keep scene text out of the caption band y 1400–1520 in head scenes.
 
