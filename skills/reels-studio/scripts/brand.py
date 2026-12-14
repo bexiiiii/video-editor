@@ -466,16 +466,26 @@ def pack_i(br: dict, R: Report):
     return css, js
 
 
-PACKS = {"a": pack_a, "b": pack_b, "c": pack_c, "e": pack_e, "f": pack_f, "g": pack_g, "h": pack_h, "i": pack_i}
+def pack_j(br: dict, R: Report):
+    """Style J: brand accent → key words on the paper page, rings word, CTA button, list accents, the split seam.
+    Fixed (never branded): paper #FAF9F8, ink, violet / yellow secondaries, white tiny captions, badge gradient."""
+    acc = br["accent"]
+    key = R.fit("j.accent (key words on the paper page)", acc, [("J paper", "#FAF9F8")], UI, "ui")
+    css = [".rsj { --rsj-accent: %s; --rsj-seam: %s; --rsj-badge-mid: %s; }" % (key, key, key)]
+    return css, {"accent": key}
+
+
+PACKS = {"a": pack_a, "b": pack_b, "c": pack_c, "e": pack_e, "f": pack_f, "g": pack_g, "h": pack_h, "i": pack_i, "j": pack_j}
 STYLE_PACKS = {"a": ["a"], "b": ["b"], "c": ["a", "b", "c"], "d": ["a"], "e": ["e"], "f": ["f"], "g": ["g"],
-               "h": ["h"], "i": ["i"]}
+               "h": ["h"], "i": ["i"], "j": ["j"]}
 
 # CSS font variables per pack (display/accent/caption faces that define a style's signature stay fixed)
 FONT_VARS = {"a": (":root", ["--rsa-font"]), "b": (":root", ["--rsb-font"]), "c": (":root", ["--rsc-font"]),
              "e": (".rse", ["--rse-font"]), "f": (".rsf", ["--rsf-font"]),
              "g": (".rsg", ["--rsg-font"]),   # G: only the grotesk; the serif treatment face stays fixed
              "h": (".rsh", ["--rsh-font"]),   # H: only the grotesk; Great Vibes / Bad Script script stays fixed
-             "i": (".rsi", ["--rsi-sans"])}   # I: caption/UI sans; the squeezed display face + serif greeting stay fixed
+             "i": (".rsi", ["--rsi-sans"]),   # I: caption/UI sans; the squeezed display face + serif greeting stay fixed
+             "j": (".rsj", ["--rsj-sans"])}   # J: the one grotesk (captions, headlines, pages)   # I: caption/UI sans; the squeezed display face + serif greeting stay fixed
 STOCK_FONT = {"--rsa-font": '"Google Sans Flex", "Google Sans", "Onest", "Manrope", sans-serif',
               "--rsb-font": '"Inter", "SF Pro Display", system-ui, sans-serif',
               "--rsc-font": '"Inter", "SF Pro Display", system-ui, sans-serif',
@@ -483,7 +493,8 @@ STOCK_FONT = {"--rsa-font": '"Google Sans Flex", "Google Sans", "Onest", "Manrop
               "--rsf-font": '"RSF Kinetic A", "Montserrat", system-ui, sans-serif',
               "--rsg-font": '"Inter Tight", "Arimo", system-ui, sans-serif',
               "--rsh-font": '"Inter Tight", "Arimo", system-ui, sans-serif',
-              "--rsi-sans": '"Inter Tight", "Arimo", system-ui, sans-serif'}
+              "--rsi-sans": '"Inter Tight", "Arimo", system-ui, sans-serif',
+              "--rsj-sans": '"Inter Tight", "Helvetica Neue", Arial, sans-serif'}
 
 # ───────────────────────────── fonts ─────────────────────────────
 

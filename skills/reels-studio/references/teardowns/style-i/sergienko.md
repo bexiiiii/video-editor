@@ -41,7 +41,7 @@ Differences: F is phone-recording-led (portrait UI, word above phone, cream rows
 
 | Role | Measured | Closest Google face (Cyrillic incl. Kazakh ә ғ қ ң ө ұ ү һ і) |
 |---|---|---|
-| **Big single word** (page) | white caps, cap height **94 px** (y 913–1006, centre **y 960**), ultra-condensed grotesk, flat sides, letters ≈ 0.48 × cap wide: ОПИРАТЬСЯ 403 px, НАЧНЕТ 246, КРАСИВО 317, СТРУКТУРИРУЕТСЯ fits ≈ 560 | **Sofia Sans Extra Condensed 700** (cap 0.655 em → 144 px) is 1.29–1.40× too wide at equal cap height (Oswald 400 1.30–1.40×, Alumni Sans 1.40×, Fira Sans Extra Condensed 1.51×, Roboto Condensed 1.65×). The ref face is a Bebas-Pro/Druk-class display; reproduce with Sofia Sans Extra Condensed 700, tracking −0.01 em, **scaleX 0.78** (fit 1.00–1.08) |
+| **Big single word** (page) | white caps, cap height **94 px** (y 913–1006, centre **y 960**), ultra-condensed grotesk, flat sides, letters ≈ 0.48 × cap wide: ОПИРАТЬСЯ 403 px, НАЧНЕТ 246, КРАСИВО 317, СТРУКТУРИРУЕТСЯ fits ≈ 560 | **Sofia Sans Extra Condensed 700** (cap 0.655 em → 144 px) is 1.29–1.40× too wide at equal cap height (Oswald 400 1.30–1.40×, Alumni Sans 1.40×, Fira Sans Extra Condensed 1.51×, Roboto Condensed 1.65×). The ref face is a Bebas-Pro/Druk-class display. **Use Oswald 600 (116 px), scaleX 0.72** — Sofia Sans EC lacks қ ғ ҳ (canvas fallback test), so it cannot set Uzbek/Kazakh |
 | Big word on light page / section label | dark red `#710002`, cap 57 px ("ТЕМА" 484–609 × 642–699) | same face, 0.6× |
 | List item (blur-rise list) | white caps, cap ≈ 45 px (РАСШИФРОВАТЬ), two-line items set solid (line pitch ≈ 0.95 cap) | same face |
 | Tree label | white caps, cap 41 px (at 1.06× zoom → 39 px) | same face |

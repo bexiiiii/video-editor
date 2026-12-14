@@ -21,14 +21,15 @@
 ## 3. Type
 | Role | Spec |
 |---|---|
-| **Big word** | Sofia Sans Extra Condensed 700, 144 px (cap 94), caps, −0.01 em, **scaleX .78** (ref Bebas/Druk-class face), centre y 960; > 960 px wide → squeezed further, never wraps |
-| Light-page word / card label | same, 87 px (cap 57), `#710002` |
-| List item (blur-rise) | same, 70 px (cap 45), line pitch 0.74 em |
-| Tree label / callout | 60 px / 52 px |
-| Hook band | 80 px white on `#C8101A` box |
+| **Big word** | **Oswald 600**, 116 px (cap 94), caps, −0.01 em, **scaleX .72** (ref Bebas/Druk-class face), centre y 960; > 960 px wide → squeezed further, never wraps. (v1.0 used Sofia Sans Extra Condensed — it **lacks қ ғ ҳ** and fell back to another font for Uzbek/Kazakh; Oswald covers ў қ ғ ҳ ұ ү ә ө ң һ і.) |
+| Light-page word / card label | same, 70 px (cap 57), `#710002` |
+| List item (blur-rise) | same, 56 px (cap 45), line pitch 0.92 em |
+| Tree label / callout | 48 px / 42 px |
+| Hook band | 64 px white on `#C8101A` box |
 | **Small caption (head)** | Inter Tight 500, 64 px (x-height 35), −0.04 em, lowercase (acronyms keep case), soft shadow, centre y 1000 (split: 972 on the seam) |
+| **Caption position rule** | y 1000 is the reference value for a **small, high face** (chest band). Measure the face on `edit/head.mp4` first: when the face occupies the middle of the frame (chin below ≈ y 960), captions, over-head big words and the CTA keyword go **under the chin** — set `brief.captions_y` (per reel, e.g. 1500 → baseline ≈ 1518) and keep every glyph above y 1575 (Reels UI); never on the face. If the CTA keyword does not fit under the chin with the caption line, the CTA scene (`head_overlay`) mutes the track (`caption_mute`) and draws a smaller lead line + keyword itself. Add a subtle bottom gradient only if the chest is bright (no boxes). |
 | Word above phone | Inter Tight 700, 74 px, no shadow, ≈ 50 px above the phone |
-| **CTA keyword** | Sofia Sans EC 800, 230 px (cap 150), "“…”", orange gradient + shadow, under the caption line |
+| **CTA keyword** | Oswald 700, 186 px (cap 150), "“…”", orange gradient + shadow, under the caption line |
 | Chat greeting / chips | Source Serif 4 600 60 px / 500 30 px |
 | Handle | Inter Tight 500, 36 px, centre y 1687, on every page scene, never on the head |
 
@@ -77,5 +78,6 @@ Hard cut (default, ≈ 80 %) · blur dissolve into a page (`tx.blurIn`, 0.12–0
 - Handle on head scenes; captions in a box; coloured caption words (only the CTA keyword is coloured).
 - A light page as the default (it is the second register, ≤ 40 %); cards without the overlapping labels.
 - Music bed politely under −20 dB with no sub (the reference bed is present and bassy) — or SFX on every cut.
-- A display face without Kazakh glyphs (Bebas Neue / League Gothic / Antonio have no Cyrillic) — keep Sofia Sans EC squeezed.
+- A display face without Uzbek/Kazakh glyphs (Bebas Neue / League Gothic / Antonio have no Cyrillic; Sofia Sans Extra Condensed and Alumni Sans lack қ ғ ҳ) — keep Oswald squeezed. Test new faces with the canvas fallback check (`measureText` with a monospace vs serif fallback must match).
+- Captions on the face: measure the face; under-chin placement via `brief.captions_y` when the face is in the middle (§3).
 - Demo deviations: footage = labelled slot; voice = local macOS TTS stand-in; all UI is self-made neutral UI (app screen, chat, covers).

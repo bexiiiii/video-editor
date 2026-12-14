@@ -23,7 +23,9 @@
           {"id": "D", "why": "A teacher on camera builds trust; keyword headlines keep the key rule on screen."},
           {"id": "G", "why": "A teacher's calm selfie explanation with the key term as an editorial stack (one emphasised word per sentence) — cheap to film, reads like a study note."},
           {"id": "H", "why": "Course / intensive announcements: price reveal, lesson count and a programme list as dark cards, with the teacher's face in every page."},
-          {"id": "I", "why": "Tutorials on digital tools and study apps: screens + push-ins make each step readable on a phone."}
+          {"id": "I", "why": "Tutorials on digital tools and study apps: screens + push-ins make each step readable on a phone."},
+          {"id": "J", "why": "Explains one method calmly: tilted example lists, Venn / underline comparison pages and tiny captions keep the teacher's face clean (needs footage)."},
+          {"id": "K", "why": "Answers students' questions as an interface story: the question typed in a search bar, options on a sign, label tags and an orange quote page; tiny captions keep the teacher's face clean (needs footage)."}
         ],
         "avoid": [
           {"id": "C", "why": "Whips and 3D spectacle compete with dense study content; spend the budget on real score screenshots instead."}
@@ -385,6 +387,8 @@
       "styles": {
         "recommended": [
           {"id": "C", "why": "3D architectural objects for the vision + UI cards for prices, layouts and mortgage terms."},
+          {"id": "J", "why": "The reference look for developers and agencies: title and project wordmarks behind the speaker, a photo-card scroll of real projects with outlined numerals, event / construction B-roll in a violet or B&W split."},
+          {"id": "K", "why": "The same agency's newer look: the client's question typed into a search bar, objections as chat bubbles, options as a street sign / label tags, the profile on a phone — every talking-head beat becomes a familiar interface (needs footage)."},
           {"id": "E", "why": "Price per m², market data and 'what changed' explainers with sources."},
           {"id": "B", "why": "Checklists (what to ask the developer), layouts and payment plans as iOS cards."},
           {"id": "H", "why": "Offer reels only: price / payment terms on a white page and the included features as dark cards, the agent on light footage."}
@@ -475,6 +479,8 @@
       "styles": {
         "recommended": [
           {"id": "C", "why": "Product promos: cinematic 3D for the pain/promise, real UI scenes for the product."},
+          {"id": "J", "why": "Calm B2B product explainer: brand wordmark and cost chart behind the founder, the product name in neumorphic rings, numbers in a tilted list, real screens in a split — the reference look for SaaS / HR tools."},
+          {"id": "K", "why": "App / website studios and SaaS: the hook in a search bar, client pains as DM bubbles, the product question in a typed app window, prices on a street sign and a phone CTA — the product world itself is the graphics (needs footage)."},
           {"id": "I", "why": "Product demo grammar: real UI in window / phone / chat mockups with push-ins, step diagrams and a logo link for integrations — the reference niche (AI tools, automation, HR-tech platforms)."},
           {"id": "B", "why": "Feature tutorials and objection handling: iPhone proof, glove taps, chat bubbles on real screens."},
           {"id": "A", "why": "Faceless tech/AI explainers are A's home turf; strong keywords + 3D metaphors."},
@@ -522,7 +528,8 @@
           {"id": "B", "why": "Calm iOS cards: calculators, step-by-step app flows, myth vs fact."},
           {"id": "A", "why": "Voice-only, faceless concept explainers (what is a deposit, how compound interest works)."},
           {"id": "F", "why": "An advisor on camera turns each point into a big kinetic phrase (\"2 options\", the debt amount) with calm flat inserts — trust of a face, clarity of type, no 3D hype."},
-          {"id": "H", "why": "Offer reels only: the rate or price on a white page, the steps as dark cards, the expert on light footage."}
+          {"id": "H", "why": "Offer reels only: the rate or price on a white page, the steps as dark cards, the expert on light footage."},
+          {"id": "J", "why": "Calm expert tone for costs and losses: the money question behind the head, a white bar chart, a tilted list with the exact figures and a quiet bed."}
         ],
         "avoid": [
           {"id": "C", "why": "Whips, glitches and 3D spectacle read as hype — dangerous for money topics."}
@@ -613,7 +620,9 @@
           {"id": "F", "why": "Footage-first: the expert's face with two-framing cuts, small captions and poster-like kinetic words on key phrases — premium without graphics overload."},
           {"id": "G", "why": "Values / mindset talks filmed as a phone selfie: every sentence becomes an editorial stack with one emphasised word in a meaning-coded treatment (value yellow, warm pink glow, reflective serif, red warning)."},
           {"id": "H", "why": "Expert services and mini-courses: one-word punchlines in a heavy grotesk with a hand-written accent read premium and stay legible."},
-          {"id": "I", "why": "Marketers, SMM and agency owners: the content workflow on screen (reel grids, analysis cards) with short head blocks and a CTA keyword."}
+          {"id": "I", "why": "Marketers, SMM and agency owners: the content workflow on screen (reel grids, analysis cards) with short head blocks and a CTA keyword."},
+          {"id": "J", "why": "Premium expert talking head: the topic and the personal wordmark behind the speaker, tiny chest captions, flat white explainer pages and an avatar-badge CTA."},
+          {"id": "K", "why": "An expert answering followers' questions: search-bar hook, DM-style bubbles, label tags and a phone-profile CTA keep the face clean with tiny chest captions (needs footage)."}
         ],
         "avoid": [
           {"id": "A", "why": "Faceless hides the person the brand is built on; use only for a side explainer series."}

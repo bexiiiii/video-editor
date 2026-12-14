@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Style J demo — Studio Explainer</title>
+    <!-- Run ./prepare.sh first: copies runtime + Style J pack into ./lib (HyperFrames forbids "../" paths).
+         Identity is the demo brand "Link HR" / "@linkhr" — never the reference creator.
+         Footage = labelled neutral slot (never a drawn person); in real reels the headline is baked BEHIND the speaker
+         by scripts/behind_head.py. Silent: the demo exists for the preview strip (assets/previews/style-j.jpg).
+         Uzbek Cyrillic copy exercises ў қ ғ ҳ and ₸. Flat 2D only (RSJ.flatIcon buildings) — no emoji / 3D. Each scene has its own sub-timeline added at its start. -->
+    <link rel="stylesheet" href="lib/tokens-j.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="lib/runtime.js"></script>
+    <script src="lib/j.js"></script>
+    <style>
+      body { margin: 0; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .slot { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 38%, #8A8386 0%, #6E686B 55%, #4A4547 100%); }
+      .slot .lbl { position: absolute; left: 0; right: 0; top: 820px; text-align: center; color: rgba(255,255,255,.55);
+        font: 500 40px/1.3 "Inter Tight", sans-serif; letter-spacing: -0.01em; }
+      .slot .lbl small { display: block; font-size: 28px; opacity: .8; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="14">
+      <div id="s1" class="scene clip" data-start="0" data-duration="2.4" data-track-index="1"></div>
+      <div id="s2" class="scene clip" data-start="2.4" data-duration="3.2" data-track-index="2"></div>
+      <div id="s3" class="scene clip" data-start="5.6" data-duration="2.6" data-track-index="1"></div>
+      <div id="s4" class="scene clip" data-start="8.2" data-duration="2.6" data-track-index="2"></div>
+      <div id="s5" class="scene clip" data-start="10.8" data-duration="1.8" data-track-index="1"></div>
+      <div id="s6" class="scene clip" data-start="12.6" data-duration="1.4" data-track-index="2"></div>
+    </div>
+    <script>
+      (async function () {
+        await RSJ.ready();
+        const tl = gsap.timeline({ paused: true });
+        const $ = (id) => document.getElementById(id);
+        const L = RSJ.layout;
+        const slot = (c) => { const s = document.createElement("div"); s.className = "slot";
+          s.innerHTML = '<div class="lbl">ваше видео<small>говорящая голова · 9:16</small></div>'; c.appendChild(s); return s; };
+        const scene = (id, start, build) => { const t = gsap.timeline({ paused: true }); build($(id), t); tl.add(t.paused(false), start); };
+
+        // s1 hook: headline (behind the head in real reels) + tiny caption under the chin
+        scene("s1", 0, (c, t) => {
+          slot(c);
+          L.headline(c, { top: 120, size: 108, lines: [[{ w: "Ойига", at: 0.2 }, { w: "қанча", at: 0.45 }], [{ w: "пул", at: 0.8 }, { w: "йўқотасиз?", at: 1.05 }]] }, t, 0);
+          RSJ.captions(c, { y: 1115, words: [{ w: "биласизми?", at: 1.5 }] }, t);
+        });
+        // s2 split: head top, calculator list on paper bottom, orange seam
+        scene("s2", 2.4, (c, t) => {
+          slot(c);
+          L.split(c, { list: { lead: { text: "— Масалан", at: 0.4 }, top: 130, left: 110, size: 64, rotY: 20, rotZ: -6, items: [
+            [{ w: "15", at: 0.5, accent: "accent" }, { w: "ишчи", at: 0.62 }],
+            [{ w: "маош", at: 0.9 }, { w: "300 000 ₸", at: 1.1, accent: "yellow" }],
+            [{ w: "ҳафтасига", at: 1.4 }, { w: "3 марта", at: 1.6, accent: "violet" }],
+            [{ w: "=", at: 2.0, bold: true }, { w: "166 065 ₸", at: 2.0, accent: "accent" }]] } }, t, 0);
+        });
+        // s3 rings: product name in the disc + orbiting Fluent Emoji icons
+        scene("s3", 5.6, (c, t) => {
+          L.rings(c, { word: "Link HR", size: 92, wordAt: 1.2, cy: 860, disc: 400, orbit: { deg: 24, dur: 2.6 },
+            icons: [{ icon: "tower", color: "red", at: 0.3, angle: 35, ring: 2, size: 96 }, { icon: "block", color: "#3B6FD8", at: 0.45, angle: 150, ring: 3, size: 96 },
+                    { icon: "house", color: "yellow", at: 0.6, angle: 230, ring: 2, size: 96 }, { icon: "tower", color: "green", at: 0.75, angle: 320, ring: 3, size: 96 }],
+            copy: { top: 1440, size: 50, lines: [[{ w: "Бунга", at: 1.4 }, { w: "ечим", at: 1.55, weight: 800 }, { w: "топдик", at: 1.7 }]] } }, t, 0);
+        });
+        // s4 meters: underlined rows
+        scene("s4", 8.2, (c, t) => {
+          L.meters(c, { top: 560, pitch: 230, lead: { text: "— Қайси ишчингиз", at: 0.05 }, rows: [
+            { text: "яхши ишлаяпти", at: 0.3, color: "green", width: "62%" },
+            { text: "яхши ишламаяпти", at: 0.8, color: "red", width: "74%" },
+            { text: "бир жойдан кўра оласиз", at: 1.3, color: "accent", width: "100%" }] }, t, 0);
+        });
+        // s5 CTA badge over the head
+        scene("s5", 10.8, (c, t) => {
+          slot(c);
+          L.cta(c, { at: 0.15, cy: 1400, size: 220, text: "+", fontSize: 150, handle: "@linkhr", button: "комментарияда «+»" }, t, 0);
+          RSJ.captions(c, { y: 1115, words: [{ w: "плюс", at: 0.1 }, { w: "қолдиринг", at: 0.35, key: true }] }, t);
+        });
+        // s6 black end card, wordmark line-draw
+        scene("s6", 12.6, (c, t) => { L.endcard(c, { text: "Link HR", size: 130, dur: 0.9 }, t, 0); });
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

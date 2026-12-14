@@ -1,0 +1,123 @@
+/* reels-studio · Style K "UI Story Explainer" — design tokens (all scoped to .rsk)
+ * Frame 1080×1920, 30 fps. Numbers measured on the reference (teardowns/style-k/Dg7eYfwxhDr.md §2–§5), at 1080 width.
+ *
+ * FONT: Inter 400/500/600/700 (+ 400 italic) — one neo-grotesk for everything, like the reference
+ * (Helvetica-Now / Inter-Display class). Inter covers Uzbek ў қ ғ ҳ, Kazakh ә ғ қ ң ө ұ ү һ і and ₸
+ * (verified in RSK.ready()). Sofia Sans Extra Condensed and other display faces without ў қ ғ ҳ are not allowed.
+ * The baked numeral / word behind the head (scripts/behind_head.py) uses Helvetica Neue Bold.
+ * The brand may replace --rsk-accent (orange) and --rsk-chat (cyan); paper, ink and peach stay.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=block");
+
+.rsk {
+  /* ---------- type ---------- */
+  --rsk-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --rsk-cap: 44px;                 /* tiny caption, regular, cap height ≈ 33 px */
+  --rsk-cap-y: 1278px;             /* caption centre, constant in every framing */
+
+  /* ---------- colours (sampled) ---------- */
+  --rsk-paper: #FCFCFC;            /* white page */
+  --rsk-grid: rgba(0, 0, 0, .04);  /* 36 px square grid */
+  --rsk-ink: #3A3A3A;              /* page copy, search-bar text */
+  --rsk-ink-strong: #2E2E2E;       /* tag text */
+  --rsk-title: #6F6F6F;            /* grey page titles */
+  --rsk-accent: #F0703A;           /* orange accent: strike line, tag words, counters */
+  --rsk-accent-hi: #FE8949;        /* tab gradient start */
+  --rsk-accent-lo: #F26A2E;        /* tab gradient end */
+  --rsk-sign: #FC7138;             /* street-sign boards */
+  --rsk-sign-dk: #DD663A;
+  --rsk-btn-hi: #F5A682;           /* search-bar button gradient */
+  --rsk-btn-lo: #F08A5D;
+  --rsk-quote: #D25723;            /* orange quote page */
+  --rsk-chat: #16B5ED;             /* chat bubble cyan */
+  --rsk-peach-lo: #E6AC92;         /* peach page gradient */
+  --rsk-peach-hi: #F3D6CC;
+  --rsk-shadow: 0 22px 46px rgba(0, 0, 0, .16), 0 4px 10px rgba(0, 0, 0, .08);
+  --rsk-cap-shadow: 0 1px 6px rgba(0, 0, 0, .38), 0 0 2px rgba(0, 0, 0, .25);
+}
+
+.rsk, .rsk * { box-sizing: border-box; }
+.rsk { font-family: var(--rsk-sans); -webkit-font-smoothing: antialiased; }
+
+/* ---------- pages ---------- */
+.rsk-page { position: absolute; inset: 0; overflow: hidden; background: var(--rsk-paper); }
+.rsk-page .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.rsk-grid { position: absolute; inset: -200px; pointer-events: none;
+  background: linear-gradient(90deg, var(--rsk-grid) 1px, transparent 1px) 0 0 / 36px 36px,
+              linear-gradient(0deg, var(--rsk-grid) 1px, transparent 1px) 0 0 / 36px 36px; }
+.rsk-page.peach { background: linear-gradient(35deg, var(--rsk-peach-lo) 0%, #EDC2B0 45%, var(--rsk-peach-hi) 100%); }
+.rsk-page.quote { background: var(--rsk-quote); }
+.rsk-page.black { background: #000; }
+
+/* ---------- tiny caption ---------- */
+.rsk-cap { position: absolute; left: 0; right: 0; text-align: center; color: #fff; font-weight: 400;
+  font-size: var(--rsk-cap); line-height: 1; letter-spacing: -0.01em; text-shadow: var(--rsk-cap-shadow);
+  white-space: nowrap; transform: translateY(-50%); }
+
+/* ---------- UI widgets on the head ---------- */
+.rsk-search { position: absolute; height: 96px; border-radius: 10px; background: #FDFDFD; border: 2px solid #E6E6E6;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .22); display: flex; align-items: center; overflow: hidden; }
+.rsk-search .txt { flex: 1; padding: 0 30px; color: var(--rsk-ink); font-size: 34px; white-space: nowrap; overflow: hidden; }
+.rsk-search .go { width: 110px; height: 100%; background: linear-gradient(90deg, var(--rsk-btn-hi), var(--rsk-btn-lo));
+  display: flex; align-items: center; justify-content: center; }
+.rsk-caret { display: inline-block; width: 3px; height: 1.05em; margin-left: 2px; background: currentColor; vertical-align: -0.15em; }
+.rsk-bubble { position: absolute; width: 690px; border-radius: 26px; background: var(--rsk-chat); color: #fff;
+  font-weight: 500; font-size: 32px; line-height: 1.25; padding: 24px 34px; box-shadow: 0 10px 26px rgba(0, 0, 0, .18); }
+.rsk-bubble::after { content: ""; position: absolute; right: -10px; bottom: 0; width: 34px; height: 30px;
+  background: var(--rsk-chat); clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.rsk-lead { position: absolute; color: #fff; font-weight: 400; font-style: italic; font-size: 76px; line-height: 1;
+  white-space: nowrap; text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
+.rsk-tag { position: absolute; padding: 18px 30px; border-radius: 12px; background: linear-gradient(180deg, #FFFFFF, #ECECEC);
+  border: 2px solid #E2E2E2; color: var(--rsk-ink-strong); font-weight: 500; font-size: 46px; line-height: 1;
+  white-space: nowrap; box-shadow: 0 12px 30px rgba(0, 0, 0, .28); }
+.rsk-tag .acc { color: var(--rsk-accent); }
+.rsk-tag .strike { position: absolute; height: 4px; background: var(--rsk-accent); top: 50%; left: 30px; transform-origin: 0 50%; }
+.rsk-label { position: absolute; padding: 14px 26px; border-radius: 10px; background: linear-gradient(180deg, #FFFFFF, #EFEFEF);
+  border: 2px solid #E4E4E4; font-weight: 500; font-size: 52px; line-height: 1; text-transform: uppercase;
+  white-space: nowrap; box-shadow: 0 12px 28px rgba(0, 0, 0, .28); }
+.rsk-label .badge { position: absolute; right: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--rsk-accent); color: #fff; font-size: 28px; font-weight: 600; display: flex; align-items: center;
+  justify-content: center; border: 3px solid #fff; }
+
+/* ---------- page objects ---------- */
+.rsk-title { position: absolute; color: var(--rsk-title); font-weight: 400; font-size: 66px; line-height: 1.12; letter-spacing: -0.015em; }
+.rsk-title .w { display: inline-block; margin-right: 0.24em; }
+.rsk-window { position: absolute; border-radius: 26px; background: #fff; box-shadow: var(--rsk-shadow); overflow: hidden; }
+.rsk-window .bar { height: 70px; background: #F1F1F1; display: flex; align-items: center; padding: 0 26px; gap: 10px; }
+.rsk-window .av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(160deg, #222, var(--rsk-accent)); }
+.rsk-window .dots { margin-left: auto; display: flex; gap: 8px; }
+.rsk-window .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--rsk-btn-lo); display: block; }
+.rsk-window .body { padding: 50px 50px 90px; color: var(--rsk-ink); font-size: 60px; line-height: 1.15; letter-spacing: -0.015em; }
+.rsk-window .pill { position: absolute; right: 30px; bottom: 26px; padding: 8px 18px; border-radius: 30px;
+  background: var(--rsk-btn-hi); color: #fff; font-size: 20px; }
+.rsk-board { position: absolute; width: 800px; height: 214px; box-sizing: border-box; border-radius: 14px; color: #fff;
+  font-weight: 500; font-size: 104px; letter-spacing: -0.02em; display: flex; align-items: center; white-space: nowrap;
+  background: linear-gradient(180deg, #FF8D55 0%, #FB7440 45%, #EE6128 100%);
+  border: 6px solid #F7703A;
+  box-shadow: inset 0 0 0 3px rgba(62, 22, 6, .78), 0 9px 0 #B8461B, 0 10px 2px rgba(0, 0, 0, .12),
+    26px 46px 46px rgba(0, 0, 0, .22); }
+.rsk-board.lo { background: linear-gradient(180deg, #F17A45 0%, #E8622C 45%, #D9521F 100%); border-color: #E8622C; }
+.rsk-board .txt { flex: 1; text-align: center; padding: 0 20px; }
+.rsk-board .cell { width: 150px; display: flex; justify-content: center; align-items: center; }
+.rsk-board .sep { width: 4px; align-self: stretch; margin: 34px 0; background: rgba(255, 255, 255, .9); border-radius: 2px; }
+.rsk-post { position: absolute; width: 38px; border-radius: 19px 19px 0 0;
+  background: linear-gradient(90deg, #8C8C8C 0%, #E9E9E9 30%, #FFFFFF 42%, #BEBEBE 70%, #8A8A8A 100%);
+  box-shadow: 18px 10px 28px rgba(0, 0, 0, .16); }
+.rsk-title.sign { font-size: 68px; line-height: 1.4; color: #7C7C7C; }
+.rsk-tab { position: absolute; right: -20px; width: 600px; padding: 26px 30px; border-radius: 14px 0 0 14px; color: #fff;
+  font-weight: 400; font-size: 42px; line-height: 1.15; background: linear-gradient(90deg, var(--rsk-accent-hi), var(--rsk-accent-lo));
+  box-shadow: 0 18px 34px rgba(0, 0, 0, .18); }
+.rsk-pill { position: absolute; border-radius: 40px; background: linear-gradient(160deg, #E36A31, #CC4C14);
+  border: 3px solid rgba(255, 255, 255, .55); color: #fff; font-weight: 500; font-size: 72px; line-height: 1.08;
+  padding: 44px 60px 44px 110px; box-shadow: 0 26px 50px rgba(0, 0, 0, .22); }
+.rsk-pill .ico { position: absolute; left: 30px; top: 30px; width: 54px; height: 54px; border-radius: 50%; border: 3px solid #fff; }
+.rsk-qmark { position: absolute; color: rgba(255, 255, 255, .28); font-weight: 700; font-size: 760px; line-height: 1; }
+.rsk-photo { position: absolute; border-radius: 6px; overflow: hidden; background: #ddd; box-shadow: 30px 40px 60px rgba(0, 0, 0, .25); }
+.rsk-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rsk-phone { position: absolute; width: 500px; height: 1020px; border-radius: 70px; background: #111; padding: 14px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
+.rsk-phone .scr { position: absolute; inset: 14px; border-radius: 52px; background: #fff; overflow: hidden; }
+.rsk-phone .island { position: absolute; left: 50%; top: 22px; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #111; z-index: 2; }
+.rsk-hub { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; }
+.rsk-hub.core { background: #D7480A; color: #fff; font-size: 40px; font-weight: 500; border: 8px solid #fff; box-shadow: var(--rsk-shadow); }
+.rsk-hub.sat { background: #fff; color: var(--rsk-accent); font-size: 46px; font-weight: 500; border: 6px solid #EFEFEF; box-shadow: var(--rsk-shadow); flex-direction: column; }

@@ -2,24 +2,25 @@
  * Frame 1080×1920, 25 fps reference. Numbers measured on three reels (teardowns/style-i/sergienko.md §2–§6).
  *
  * FONTS (Google Fonts; every face ships cyrillic + cyrillic-ext → Kazakh ә ғ қ ң ө ұ ү һ і, latin-ext → Uzbek oʻ gʻ):
- *   - display = Sofia Sans Extra Condensed 700/800. The reference is a Bebas-Pro/Druk-class ultra-condensed caps face
- *               (no Google equivalent with Cyrillic); at equal cap height Sofia Sans EC is 1.29–1.40× wider, so every
- *               display line is squeezed with --rsi-squeeze (scaleX .78, fit 1.00–1.08). Big words, list items, labels,
+ *   - display = Oswald 600. The reference is a Bebas-Pro/Druk-class ultra-condensed caps face (no Google equivalent with
+ *               Cyrillic); at equal cap height Oswald 600 is 1.30–1.40× wider, so every display line is squeezed with
+ *               --rsi-squeeze (scaleX .72). Oswald covers ў қ ғ ҳ ұ ү ә ө ң һ і (verified by canvas fallback test);
+ *               Sofia Sans Extra Condensed (v1.0 choice) LACKS қ ғ ҳ — do not use it. Big words, list items, labels,
  *               tree labels, hook band, CTA keyword.
  *   - sans    = Inter Tight 500/700 — small word captions over the head (x-height 35 px → 64 px, −0.04 em), word above
  *               the phone (bold), handle, UI text.
  *   - serif   = Source Serif 4 500/600 — the chat-app greeting and chips (Tiempos/Copernicus class).
  * The brand may replace --rsi-display / --rsi-sans and the crimson hue (--rsi-red-*); the page grammar stays.
  */
-@import url("https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;700;800&family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=block");
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=block");
 
 .rsi {
   /* ---------- type ---------- */
-  --rsi-display: "Sofia Sans Extra Condensed", "Oswald", "Arial Narrow", sans-serif;
+  --rsi-display: "Oswald", "Arial Narrow", sans-serif;
   --rsi-sans: "Inter Tight", "Arimo", system-ui, sans-serif;
   --rsi-serif: "Source Serif 4", "Noto Serif", Georgia, serif;
-  --rsi-squeeze: 0.78;             /* horizontal fit of the display face to the reference widths */
-  --rsi-big: 144px;                /* big word: cap height 94 px (cap/em .655) — band y 913–1006 */
+  --rsi-squeeze: 0.72;             /* horizontal fit of the display face to the reference widths */
+  --rsi-big: 116px;                /* big word: cap height 94 px (Oswald cap/em .81) — band y 913–1006 */
   --rsi-cap: 64px;                 /* small caption: x-height 35 px */
   --rsi-track-cap: -0.04em;
 
@@ -74,12 +75,12 @@
 
 /* ---------- display type ---------- */
 .rsi-row { position: absolute; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
-.rsi-disp { display: block; white-space: nowrap; font-family: var(--rsi-display); font-weight: 700; line-height: 1;
+.rsi-disp { display: block; white-space: nowrap; font-family: var(--rsi-display); font-weight: 600; line-height: 1;
   text-transform: uppercase; letter-spacing: -0.01em; color: #fff; transform-origin: 50% 50%; }
 .rsi-word { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
 .rsi-page.light .rsi-disp.auto { color: var(--rsi-ink-red); }
 .rsi-cta { background: linear-gradient(180deg, var(--rsi-cta-1) 0%, #FF9A2E 36%, var(--rsi-cta-2) 54%, #FF9330 74%, var(--rsi-cta-1) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent !important; font-weight: 800;
+  -webkit-background-clip: text; background-clip: text; color: transparent !important; font-weight: 700;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
 
 /* ---------- small captions (head) ---------- */
@@ -118,7 +119,7 @@
 .rsi-chat .typed .c { opacity: 0; }
 .rsi-chat .plus { position: absolute; left: 34px; bottom: 26px; font: 300 52px/1 var(--rsi-sans); color: #EDEDED; }
 .rsi-chat .att { position: absolute; left: 36px; top: 26px; width: 117px; height: 140px; border-radius: 12px; overflow: hidden; opacity: 0; background: #444; }
-.rsi-chat .att .dur { position: absolute; right: 6px; bottom: 4px; font: 700 26px/1 var(--rsi-display); color: #fff; }
+.rsi-chat .att .dur { position: absolute; right: 6px; bottom: 4px; font: 600 22px/1 var(--rsi-display); color: #fff; }
 .rsi-chat.has-att .typed { margin-top: 150px; }
 .rsi-chat .chips { display: flex; gap: 22px; justify-content: center; margin-top: 90px; }
 .rsi-chat .chip { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 14px; background: var(--rsi-ui-chip);
@@ -141,7 +142,7 @@
 .rsi-app .rows { position: absolute; left: 34px; right: 34px; top: 170px; }
 .rsi-app .row { position: relative; display: flex; align-items: center; gap: 22px; height: 104px; border-radius: 22px; padding: 0 22px; }
 .rsi-app .row .ic { width: 58px; height: 58px; border-radius: 16px; flex: none; display: flex; align-items: center; justify-content: center;
-  font: 800 30px/1 var(--rsi-display); color: #fff; }
+  font: 600 26px/1 var(--rsi-display); color: #fff; }
 .rsi-app .row .t { font: 600 30px/1.1 var(--rsi-sans); } .rsi-app .row .s { font: 400 22px/1.2 var(--rsi-sans); color: #9A9A9A; margin-top: 4px; }
 .rsi-app .row .ok { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; background: #2BD46A; opacity: 0;
   display: flex; align-items: center; justify-content: center; color: #08300F; font: 800 26px/1 var(--rsi-sans); }
@@ -152,7 +153,7 @@
 .rsi-thumb.dark { background: radial-gradient(80% 60% at 50% 45%, #3A3A3A 0%, #1A1A1A 70%, #121212 100%); }
 .rsi-thumb.red { background: radial-gradient(80% 60% at 50% 45%, #A10E12 0%, #7F0303 70%, #650204 100%); }
 .rsi-thumb.ghost { background: #C9A7A6; }
-.rsi-thumb .tt { position: absolute; left: 8%; right: 8%; top: 44%; text-align: center; font: 800 26px/0.95 var(--rsi-display);
+.rsi-thumb .tt { position: absolute; left: 8%; right: 8%; top: 44%; text-align: center; font: 600 22px/0.95 var(--rsi-display);
   text-transform: uppercase; color: #fff; }
 .rsi-thumb .ig { position: absolute; right: 7%; top: 4%; width: 15%; aspect-ratio: 1; border-radius: 26%; background: #fff; }
 .rsi-thumb .ig::after { content: ""; position: absolute; left: 34%; top: 28%; border-left: 9px solid #111; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
@@ -180,7 +181,7 @@
 .rsi-tile { position: absolute; border-radius: 22.5%; overflow: hidden; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 14px 30px rgba(0,0,0,.35); }
 .rsi-tile svg { width: 62%; height: 62%; }
-.rsi-tile .mono { font: 800 92px/1 var(--rsi-display); color: #fff; letter-spacing: -0.02em; }
+.rsi-tile .mono { font: 600 80px/1 var(--rsi-display); color: #fff; letter-spacing: -0.02em; }
 
 /* ---------- hook band ---------- */
 .rsi-band { position: absolute; left: 0; right: 0; display: flex; justify-content: center; z-index: 12; }

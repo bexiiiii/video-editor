@@ -42,10 +42,10 @@
    * Measured constants (teardown §3–§7)
    * ------------------------------------------------------------------ */
   RSI.Y = { word: 960, cap: 1000, seam: 960, handle: 1687, phoneWord: 230 };
-  /** Display sizes (font px of Sofia Sans EC, cap .655 em): big word cap 94, light-page label cap 57, list cap 45,
+  /** Display sizes (font px of Oswald 600, cap .81 em — Sofia Sans EC lacked қ ғ ҳ): big word cap 94, light-page label cap 57, list cap 45,
    *  tree label cap 39, hook band cap 52, CTA keyword cap 150. */
-  RSI.SIZE = { big: 144, label: 87, list: 70, tree: 60, band: 80, cta: 230, callout: 52 };
-  RSI.SQUEEZE = 0.78;
+  RSI.SIZE = { big: 116, label: 70, list: 56, tree: 48, band: 64, cta: 186, callout: 42 };
+  RSI.SQUEEZE = 0.72;
   RSI.MAXW = 960;          // a display line wider than this is squeezed further (never wraps)
   RSI.M = {
     rise: { y: 45, blur: 8, dur: 0.24, ease: "power2.out" },        // blur-rise list items (6 frames)
@@ -66,7 +66,7 @@
   RSI.ready = function () {
     const f = document.fonts;
     const sample = "ӘәҒғҚқҢңӨөҰұҮүҺһІі АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ абв aoʻgʻ 0123456789 «»";
-    const specs = ["700 144px 'Sofia Sans Extra Condensed'", "800 144px 'Sofia Sans Extra Condensed'", "500 64px 'Inter Tight'",
+    const specs = ["600 116px Oswald", "700 116px Oswald", "500 64px 'Inter Tight'",
       "700 64px 'Inter Tight'", "600 60px 'Source Serif 4'", "500 30px 'Source Serif 4'"];
     if (!f || !f.load) return Promise.resolve();
     return Promise.all(specs.map((s) => f.load(s, sample).catch(() => null))).then(() => f.ready);
@@ -120,7 +120,7 @@
   /* ------------------------------------------------------------------ *
    * Display type
    * ------------------------------------------------------------------ */
-  /** One display line (Sofia Sans EC, squeezed to the reference width; extra squeeze when wider than maxW). */
+  /** One display line (Oswald 600, squeezed to the reference width; extra squeeze when wider than maxW). */
   function disp(parent, text, size, o = {}) {
     const s = el("span", "rsi-disp" + (o.cls ? " " + o.cls : ""), parent);
     s.textContent = text;
@@ -156,7 +156,7 @@
     const y = props.y ?? RSI.Y.word;
     L.items = list.map((w, i) => {
       const row = el("div", "rsi-word", L);
-      row.style.top = (y - size * 0.47) + "px";   // cap band centred on y (ref 913–1006 for y 960)
+      row.style.top = (y - size * 0.547) + "px";   // cap band centred on y (Oswald: cap top .142 em, baseline .952 em at line-height 1)
       disp(row, w.w, size, { cls: (w.cta || props.cta ? "rsi-cta" : "auto"), color: w.color || props.color });
       tl.set(row, { opacity: 1 }, Math.max(0, w.at));
       const end = list[i + 1] ? list[i + 1].at : props.until;
@@ -183,7 +183,7 @@
         keyNode = el("div", "rsi-word", L);
         keyNode.style.top = (y + 30) + "px";
         keyNode.style.zIndex = 2;
-        disp(keyNode, "“" + String(w.w).replace(/[«»"“”]/g, "") + "”", props.keySize ?? RSI.SIZE.cta, { cls: "rsi-cta", weight: 800, squeeze: 0.8 });
+        disp(keyNode, "“" + String(w.w).replace(/[«»"“”]/g, "") + "”", props.keySize ?? RSI.SIZE.cta, { cls: "rsi-cta", weight: 700, squeeze: 0.74 });
         tl.set(keyNode, { opacity: 1 }, Math.max(0, w.at));
         if (props.until != null) tl.set(keyNode, { opacity: 0 }, props.until);
         return;   // the keyword holds; the lead caption above it keeps swapping
@@ -215,9 +215,9 @@
       const box = el("div", null, L);
       box.style.cssText = `position:absolute;left:0;right:0;top:${y}px`;
       lines.forEach((ln, k) => {
-        const r = el("div", "rsi-row", box); r.style.top = (k * size * 0.74) + "px"; disp(r, ln, size, { cls: "auto", maxW: props.maxW });
+        const r = el("div", "rsi-row", box); r.style.top = (k * size * 0.92) + "px"; disp(r, ln, size, { cls: "auto", maxW: props.maxW });
       });
-      const h = size * 0.74 * lines.length;
+      const h = size * 0.92 * lines.length;
       const t = it.at ?? at + i * 0.6;
       const m = RSI.M.rise;
       tl.fromTo(box, { opacity: 0, y: m.y, filter: `blur(${m.blur}px)` }, { opacity: 1, y: 0, filter: "blur(0px)", duration: m.dur, ease: m.ease }, t);
@@ -492,7 +492,7 @@
    */
   RSI.cards = function (container, props = {}, tl, at = 0) {
     const S = el("div", "rsi-cards", container);
-    const gap = props.gap ?? 48, labH = RSI.SIZE.label * 0.655;
+    const gap = props.gap ?? 48, labH = RSI.SIZE.label * 0.81;
     const built = (props.items || []).map((it) => {
       const wrap = el("div", null, S); wrap.style.cssText = "position:absolute;left:0;right:0;top:0";
       const card = el("div", "rsi-card", wrap);
@@ -504,7 +504,7 @@
     });
     // layout: label above each card, label baseline 8 px inside the card
     let y = 0;
-    built.forEach((b) => { b.labTop = y; b.cardTop = y + labH + 4; b.lab.style.top = (y - RSI.SIZE.label * 0.24) + "px"; b.card.style.top = b.cardTop + "px"; y = b.cardTop + b.h + gap; });
+    built.forEach((b) => { b.labTop = y; b.cardTop = y + labH - 8; b.lab.style.top = (y - RSI.SIZE.label * 0.142) + "px"; b.card.style.top = b.cardTop + "px"; y = b.cardTop + b.h + gap; });
     const cy = props.cy ?? 960;
     const totalTo = (k) => built[k].cardTop + built[k].h;
     let cur = cy - totalTo(0) / 2;
@@ -603,7 +603,7 @@
     const list = norm(props.words, at, props.stagger);
     const size = props.size ?? RSI.SIZE.band, y = props.y ?? 960;
     list.forEach((w, i) => {
-      const row = el("div", "rsi-band", B); row.style.top = (y - size * 0.5) + "px"; row.style.opacity = 0;
+      const row = el("div", "rsi-band", B); row.style.top = (y - size * 0.55) + "px"; row.style.opacity = 0;
       const box = el("div", "box", row); disp(box, w.w, size, {});
       tl.set(row, { opacity: 1 }, w.at);
       const end = list[i + 1] ? list[i + 1].at : props.until;
@@ -645,7 +645,18 @@
         const text = ws.map((w) => w.w).join(" ");
         const words = [{ w: text, at: ws[0].at }];
         if (p.key != null && ws[p.key]) { words[0].w = ws.slice(0, p.key).map((w) => w.w).join(" ") || ws[p.key].w; words.push({ w: ws[p.key].w, at: ws[p.key].at, key: true }); }
-        RSI.captions(L, { words, until: p.hide, y: plan.y || RSI.Y.cap }, tl);
+        const C = RSI.captions(L, { words, until: p.hide, y: plan.y || RSI.Y.cap }, tl);
+        // words of a 2-word caption sit in their final layout but each appears ON its own onset (never early)
+        const row = C.querySelector(".rsi-cap span");
+        const lead = p.key != null ? ws.slice(0, p.key) : ws;
+        if (row && lead.length > 1) {
+          row.textContent = "";
+          lead.forEach((w, k) => {
+            const sp = el("span", null, row); sp.textContent = (k ? " " : "") + RSI.lower(w.w);
+            sp.style.cssText = "font:inherit;letter-spacing:inherit;text-shadow:inherit";
+            if (k > 0) { sp.style.opacity = 0; tl.set(sp, { opacity: 1 }, w.at); }
+          });
+        }
       }
     });
     return L;

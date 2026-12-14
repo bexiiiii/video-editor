@@ -39,7 +39,7 @@ work/<slug>/
 ```json
 {
   "slug": "linkhr-ru-01",
-  "style": "A",                       // "A" 3D Keyword | "B" iOS Keynote | "C" Keynote 3D | "D" 3D Keyword Talking Head = style A over footage (needs footage) | "E" Data News | "F" Kinetic Talking Head (needs footage; hard cuts, two framings, kinetic stacks) | "G" Editorial Selfie (needs footage; phone selfie one take, editorial caption stacks with emphasis treatments, front-loaded inserts) | "H" Before/After Edit (needs light footage; kinetic triple stacks, white price / UI-demo / list pages) | "I" Red Product Demo (screens required, footage optional; crimson grid page, real UI, big single words) — chosen from assets/previews
+  "style": "A",                       // "A" 3D Keyword | "B" iOS Keynote | "C" Keynote 3D | "D" 3D Keyword Talking Head = style A over footage (needs footage) | "E" Data News | "F" Kinetic Talking Head (needs footage; hard cuts, two framings, kinetic stacks) | "G" Editorial Selfie (needs footage; phone selfie one take, editorial caption stacks with emphasis treatments, front-loaded inserts) | "H" Before/After Edit (needs light footage; kinetic triple stacks, white price / UI-demo / list pages) | "I" Red Product Demo (screens required, footage optional; crimson grid page, real UI, big single words) | "J" Studio Explainer (needs footage; type / wordmark / bars baked behind the head, tiny chest captions, flat white pages, split, photo-card scroll) — chosen from assets/previews
   "mode": "faceless",                 // "faceless" | "hook_cta" | "head_overlay"
   "lang": "ru",                       // "ru" | "uz" | "kk" — asked FIRST, before style
   "target_sec": 45,
@@ -169,6 +169,8 @@ root-level layer (`#rs-captions`, above all scenes) — independent of scene bui
   `small`/`base` whisper models are for pipeline tests only.
 - style G: the track is rendered as editorial stacks — see "Style G emphasis" (centre y 1335, no scrim).
 - style H: the track is rendered as kinetic triple stacks — see "Style H emphasis" (BIG baseline y 800, no scrim).
+- style J: 1–2 words / ≤ 20 chars, Inter Tight 500 38 px white, sentence case, faint shadow, no box; y = brief.captions_y
+  (chest, under the chin) or the scene's `caption_y` / `caption_align` (`left` + `caption_left`); never at the top.
 - style I: 1–2 words / ≤ 16 chars, Inter Tight 500 64 px white lowercase (acronyms keep case), soft shadow, no scrim, no
   karaoke, hard swaps, centre y 1000; the CTA keyword (`brief.cta_keyword`) in the last three phrases gets
   `key: <word index>` and renders in the orange CTA gradient; a phrase with `kind: "big"` (director-set, motion ranges)

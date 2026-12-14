@@ -409,6 +409,15 @@ References are 25 fps; the assembler stays at 30 fps (all RSI timings are in sec
 - Captions in assembled runs: `RSI.captionTrack(c, plan, tl)` (head scenes `kind:"head"`; page scenes `kind:"motion"` carry their own big words). Audit: `RSI.audit(root)`.
 Demo `assets/style-i/demo/` (prepare.sh, build_audio.py).
 
+## Style J — "Studio Explainer" (calm head + type behind the head + tiny chest captions + flat white pages) · `assets/style-j/`
+Load: GSAP → `lib/runtime.js` → `lib/tokens-j.css` → `lib/j.js`. Assembler setup: style `j` → pack `j`, root bg `#000000`, hard cuts, caption track = `RSJ.captionTrack` inside `await RSJ.ready()`. Contract `RSJ.x(container, props, tl, at)`. Spec `style-j.md`, numbers `teardowns/style-j/DgpabzLiu09.md`. **Flat 2D only — no emoji / 3D.**
+- Head: `RSJ.headline` (live fallback) · baked title / wordmark / bars behind the speaker via `scripts/behind_head.py` (`behind[]` words `align`, `opacity`; `kind:"bars"`) · `RSJ.doodle(c,{left,top,w,h,at,note:{lines,at,left,top}})` · `RSJ.bars(c,{n,margin,gap,topFirst,topLast,at,stagger,grow,arrow})` (equal solid bars anchored below the frame, arrow in front — live fallback) · `RSJ.rain` (flat shapes only) · `RSJ.captions` / `RSJ.captionTrack` (38 px, per-phrase `y`/`align`/`left`).
+- Split: `RSJ.split(c,{media,tint:'violet'|'mono',kb:[1.12,1],kbDur})` or with `list` → panel `.body`.
+- Pages: `RSJ.page` · `RSJ.tiltList(c,{lead,items:[[{w,at,accent,bold,caps}]],top,left,size,rotY,rotZ,settle})` · `RSJ.rings(c,{word,wordAt,cy,disc,orbit,icons:[{icon:'tower'|'block'|'house',color,at,angle,ring,size}],copy})` · `RSJ.flatIcon(kind,color)` · `RSJ.venn(c,{cx,cy,r,title,sub})` · `RSJ.meters(c,{top,pitch,rows:[{text,at,color,width,label}]})` · `RSJ.cards(c,{items:[{src,title:'<b>Brand</b> place',num,numColor}],top,speed,dur})`.
+- CTA / end: `RSJ.badge(c,{cy,size,text,handle,button,at})` · `RSJ.endcard(c,{text,size,dur})`.
+- Layouts: `RSJ.layout.{headline, doodle, bars, rain, split, rings, list, venn, meters, cards, cta, endcard}(clip, spec, tl, at)`. Audit: `RSJ.audit(root)`.
+Demo `assets/style-j/demo/` (prepare.sh; silent, preview only).
+
 ## Technique pack "head-umar" (optional, any style) · `assets/techniques/head-umar.{css,js}` → global `RSX`
 
 The talking-head editorial techniques from the creator's earlier reels (teardowns `style-b/Dd1b9kEA-KL.md`, `Dd3Uz4Mgbn-.md`), kept as opt-in tools — **not** part of Style D. Depends on RS + RSB (if RSB is missing, `RSX.available === false` and nothing is defined beyond that flag). Assembler always copies `assets/techniques/*` to `composition/lib/techniques/` and loads `head-umar.css/js` after the style packs; if a scene calls `RSX.` and the style lacks pack b, b is added. All CSS is scoped to `.rsx-*`, so loading it is inert. Build after `await RSX.ready()` (glyph metrics). Lint-checked with a 3-technique test scene (lens + jump zoom, chest-band stat morph, karaoke caption) over a footage slot: 0 errors.
@@ -423,3 +432,13 @@ The talking-head editorial techniques from the creator's earlier reels (teardown
 | `headBase` · `lens` · `zoomAbout` / `jumpZoom` · `pullout` | lens-edge blur footage, 2.4× jump zoom, full-frame → phone pull-out | both §6 |
 | `tx.cut` · `tx.glitch` · `tx.blank` | hard cut, 6-frame pixel glitch (RSB datamosh), blank beat | Dd3Uz4Mgbn- §6 |
 | `muffle` | voice-muffle cue (−11 dB + low-pass) recorded to `RSX.cues` / `data-rsx-muffle` for the director/mixer (scripts/mix.py does not read it yet) | Dd3Uz4Mgbn- §8 |
+
+## Style K — `RSK` (`assets/style-k/lib.js`, spec `style-k.md`)
+Builders `RSK.<name>(container, props, tl)` with absolute timeline seconds; each hides its node at 0, shows it at `at`,
+hides it at `end` (hard cut):
+`searchBar` {text, at, typeFrom, typeTo, end} · `bubbles` {items:[{text, at}], low, pitch, gap, end} ·
+`leadTag` {lead, leadAt, tag:[{t, acc}], tagAt, strike?, end} · `labelTags` {items:[{text, at, badge}], top, pitch, end} ·
+`windowPage` {text, at, end, typeFrom, typeTo, pill} · `signPage` {at, end, header:[[{w, at}]], boards:[{text, dir, at?}]} ·
+`quotePage` {text, at, end, typeFrom, typeTo} · `tabsPage` {at, end, title, items:[{text, at}]} · `hubPage` {at, end, core, sats} ·
+`photoCard` {src, at, end, phrases} · `broll` {src, at, end, kb} · `phoneCTA` {at, end, handle, comment, commentAt, hint, button, tiles} ·
+`endcard` {wordmark, at, y, draw} · `captions` (phrases [{text, show, hide}], y 1278) · helpers `ready`, `show`, `type`, `rev`, `audit`.

@@ -54,6 +54,12 @@ caption track and every reveal inherit the error.
   `layout` from the table in `style-i.md` §5 (55–75 % pages, a head block or `split` every 8–12 s, hook ≤ 2.8 s, CTA
   keyword ending). Set `brief.cta_keyword`. Materials must list `screens[]` (the client's recordings/screenshots); if
   none, plan `broll.py` screen captures of the client's product — never third-party product UI from references.
+- J (Studio Explainer): head scenes `kind: "head"` / `"head_overlay"`, white pages `kind: "motion"`. Map the client's
+  words onto the reference beat types in `style-j.md` §1: title + loop doodle on the hook, money clip on the loss word,
+  split with violet / B&W B-roll, brand rings, tilted list for numbers, photo-card scroll, wordmark and bar chart behind
+  the head, underline list, CTA word + badge, line-drawn end card. Write `edit/reframe.json` for `behind_head.py`
+  (alternate wide / close). Set `caption_y` on split scenes. Plan stock photos (CC0 / CC-BY) when the client has no
+  proof footage. Never 3D or emoji.
 - B: one component per beat from `components.md` (card, capsule, player, ring, counter, calendar, notification, selection highlight, typing dots, profile card…). Theme flips per chapter: light → dark → blue ("masalan / for example" moments) → light. Chapter changes advance the page dots.
 - Talking head (`head` / `head_overlay`): punch-in 1.0 ↔ 1.12 on cuts every 3–5 s; overlays only in the chest band (y 880–1460); head ↔ motion transitions come from the assembler (A/D blur-drift or whip, B/C dissolve or portal, E blur-swap). The literal caption track (`brief.captions` "auto") is added by the assembler — never plan subtitles inside scenes; keep scene text out of the caption band y 1400–1520 in head scenes.
 

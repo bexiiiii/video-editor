@@ -28,6 +28,10 @@ Rules (references/contracts.md → "Caption track"):
     script's tag); phrases ≤ 5 words / ≤ 34 chars, kind "stack", `emph: {i, script}` (script = the word before BIG
     when the BIG has ≥ 2 words before it); unmarked phrases → RSH defaults (BIG = last, script = the one before);
     a stack stays ≥ 0.5 s after its BIG lands. Rendered by RSH.captionTrack (style-h.md §4).
+  * style J (tiny head captions): 1–2 words / ≤ 20 chars, sentence case as spoken, hard swaps, no bleed onto pages;
+    centre y 1115 by default — measure the chin and set brief.captions_y (style-j.md §3); a scene may override it with
+    "caption_y" (split screen: lower part of the head half, ≈ 860) and "caption_align": "left" (+ "caption_left")
+    for the reference's lower-left labels. Rendered by RSJ.captionTrack.
   * style I (small head captions): 1–2 words / ≤ 16 chars, hard swaps; the CTA keyword (brief.cta_keyword) in the
     last three phrases gets `key: <word index>` (orange in RSI.captionTrack); phrases with kind "big" render as big
     single words (set by the director for motion ranges).
@@ -47,10 +51,10 @@ REVEAL = 0.08         # s — word reveal tween length (starts at onset − LEAD
 HOLD = 0.55           # s — keep the last phrase of a run this long after its last word
 EMPH_HOLD = {"g": 0.8, "h": 0.5}   # s — styles G/H: an emphasis stack (G) / triple stack (H) stays ≥ this long after its emphasis / BIG word lands
 # caption centre y (px) by style; others 1440 (lower third, face-safe band 1250–1500). H: BIG-word baseline (upper third); I: chest band
-STYLE_Y = {"d": 1470, "f": 1328, "g": 1335, "h": 800, "i": 1000}
+STYLE_Y = {"d": 1470, "f": 1328, "g": 1335, "h": 800, "i": 1000, "j": 1115}   # j: collarbone, under the chin
 # (max words, max chars) per phrase by style; default (MAX_WORDS, MAX_CHARS). H: lead ≤ 3 + script + BIG; I: 1–2 words
-STYLE_LIMITS = {"f": (3, 22), "g": (4, 24), "h": (5, 34), "i": (2, 16)}
-FOOTAGE_STYLES = ("d", "f", "g", "h", "i")   # styles that always sit on talking-head footage
+STYLE_LIMITS = {"f": (3, 22), "g": (4, 24), "h": (5, 34), "i": (2, 16), "j": (2, 20)}
+FOOTAGE_STYLES = ("d", "f", "g", "h", "i", "j")   # styles that always sit on talking-head footage
 DEFAULT_Y = 1440
 SENT_END = re.compile(r"[.!?…:;]$")
 COMMA = re.compile(r"[,—–]$")
@@ -123,7 +127,7 @@ def in_range(t: float, rs) -> int:
 
 
 def build(words: list[dict], ranges: list[list[float]], max_words: int = MAX_WORDS,
-          max_chars: int = MAX_CHARS, emph: dict | None = None) -> list[dict]:
+          max_chars: int = MAX_CHARS, emph: dict | None = None, bleed: float = 0.12) -> list[dict]:
     """Group transcript words (final timeline) into caption phrases.
     emph (style G): {word index → mark}; an emphasis word ends its phrase after its `tuck` words."""
     emph = emph or {}
@@ -210,14 +214,15 @@ def build(words: list[dict], ranges: list[list[float]], max_words: int = MAX_WOR
     for i, p in enumerate(phrases):
         p["show"] = p["words"][0]["t0"]
         rs, re_ = ranges[p["range"]]
-        hide = min(p["words"][-1]["e"] + HOLD, re_ + 0.12)
+        hide = min(p["words"][-1]["e"] + HOLD, re_ + bleed)   # bleed: 0.12 s under a drawn transition, 0 at a hard cut (style I)
         p["swap"] = False                      # False → run end: fade out (0.2 s) instead of a one-frame swap
         if i + 1 < len(phrases) and phrases[i + 1]["words"][0]["t0"] <= hide:
             hide = phrases[i + 1]["words"][0]["t0"]
             p["swap"] = True
-        p["show"] = max(p["show"], rs - 0.12, 0.0)
+        p["show"] = max(p["show"], rs - bleed, 0.0)
         # a swap is exact (never overlap the next phrase); a run end keeps the last word ≥ 0.15 s on screen
-        p["hide"] = round(hide if p["swap"] else max(hide, p["words"][-1]["appear"] + 0.15), 3)
+        run_end = max(hide, p["words"][-1]["appear"] + 0.15)
+        p["hide"] = round(hide if p["swap"] else (min(run_end, re_) if bleed == 0 else run_end), 3)
         p["text"] = " ".join(w["w"] for w in p["words"])
     return phrases
 
@@ -347,7 +352,8 @@ def plan_captions(work: Path, plan: dict | None = None, brief: dict | None = Non
                     p["hide"] = new
                     q["show"] = new
     else:
-        phrases = build(words, ranges, mw, mc)
+        # style I cuts hard between head and page scenes: captions must not bleed onto the page (0.12 s leak)
+        phrases = build(words, ranges, mw, mc, bleed=0.0 if style in ("i", "j") else 0.12)
     if style == "i":  # CTA keyword (brief.cta_keyword, e.g. "схема") → orange in RSI.captionTrack
         kw = _norm(str(brief.get("cta_keyword") or "")).strip("«»\"")
         for p in phrases[-3:]:
@@ -361,6 +367,16 @@ def plan_captions(work: Path, plan: dict | None = None, brief: dict | None = Non
                 clean = re.sub(r"[.,!?…:;«»\"]", "", w["w"]).lower()
                 if re.search(r"\d", clean) or clean in hl:
                     w["hl"] = True
+    if style == "j":  # per-scene caption placement (split: lower part of the head half; wide desk: lower-left label)
+        for sc in plan.get("scenes", []):
+            if not any(k in sc for k in ("caption_y", "caption_align")):
+                continue
+            for p in phrases:
+                if sc["start"] <= p["words"][0]["s"] < sc["end"]:
+                    if "caption_y" in sc:
+                        p["y"] = int(sc["caption_y"])
+                    if sc.get("caption_align") == "left":
+                        p["align"] = "left"; p["left"] = int(sc.get("caption_left", 110))
     y = int(brief.get("captions_y") or STYLE_Y.get(style, DEFAULT_Y))
     return {"style": style, "y": y, "ranges": ranges, "phrases": phrases, "lead": LEAD, "reveal": REVEAL,
             "source": tr.get("source"), "coverage": coverage(words, ranges, phrases),

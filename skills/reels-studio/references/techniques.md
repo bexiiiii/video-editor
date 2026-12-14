@@ -41,8 +41,10 @@ Where they're implemented:
 | `strike_fix` | wrong word struck through, correct one appears | myths vs facts, corrections | all | `RSB.strike` | — |
 | `curtain_reveal` | red pleated curtain with a gold light leak behind the hook | dramatic hook (A, C, D) | A, C, D | `RSA.background({theme:'curtain'})` | — |
 | `number_roll` | slot-machine digits roll to the spoken number | any spoken number / price / % | all | `RSA.numberRoll`, `RSB.counter` | `tick` |
+| `bw_cold_open` | **B&W cold-open hook**: the most gripping 1.5–3 s line of the speech plays FIRST, desaturated + contrasty + soft vignette, tight face-tracked punch ≈ 1.4–1.5× with a quick push-in; hard cut into the full-colour reel from the beginning. Tiny chest captions stay on. Music silent during the teaser, in on the colour start | every talking-head reel whose strongest line is not the first one (a price, a pain, a bold claim) | head modes (on by default in J) | footage bake after `behind_head.py`: example `work/r6-7409-j/tools/cold_open.py` (teaser + body concat, `edit/cold_open.json`, transcript offset); grade `hue=s=0, eq contrast≈1.28, vignette PI/4.5` | `boom_sub` + `impact_soft` on 0, reversed `whoosh_long` (rewind) into colour |
 
 ## Rules
+- `bw_cold_open`: pick ONE 1.5–3 s line that sounds complete on its own (ends on a word boundary + breath); the teaser line is repeated later in its normal place, so keep it ≤ 3 s; offset every time in the transcript, plan, captions and SFX by the teaser length; the teaser's audio is the untouched original voice for that fragment.
 - Max 4 techniques per 60 s; never two "loud" ones back to back (portal, glitch_cta, jump_zoom, hero_word).
 - Head-mode techniques need real footage. Proof techniques need real material from the client (`materials.md`).
 - Style A keeps its audio policy (no SFX) even when it borrows a technique: the sound column then doesn't apply.

@@ -28,7 +28,8 @@ Frame 1080×1920. Reels UI covers the top ~12 % and the bottom ~18 %, so the **l
 
 Styles H and I map their own layout ids onto this catalogue: H `RSH.layout.*` (`head`/`headKinetic`/`cta` = `head`,
 `statementCard` = `statement` + `media`, `uiDemo` = `media`, `number` = `number`, `list` = `list`; ≥ 4 per 20 s,
-`style-h.md` §5) and I `RSI.layout.*` (mapping table in `style-i.md` §5; `statement` may repeat back to back).
+`style-h.md` §5) I `RSI.layout.*` (mapping table in `style-i.md` §5; `statement` may repeat back to back) and J `RSJ.layout.*`
+(mapping table in `style-j.md` §5; at most one white page in a row except page → photo-card scroll).
 
 ## 3. Variety rules (director must obey; QA enforces)
 - No two consecutive scenes with the same `layout`. One layout ≤ 30 % of scenes.

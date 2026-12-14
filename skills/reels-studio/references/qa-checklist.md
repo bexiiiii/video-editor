@@ -40,6 +40,11 @@ Style H (Before/After Edit)
 - [ ] BIG lands on its onset, stacks held ≥ 0.5 s after it, 0.15 s blur-out swaps; one stack on screen at a time.
 - [ ] White page every 3–6 s, ≥ 4 layouts per 20 s, never two identical white pages back to back; framed video = the speaker's real footage.
 - [ ] Light footage (dark type readable); one accent drives period / crosses / bar / script; no punch-ins, whips or flashes; no edit SFX beyond the light cue map.
+Style J (Studio Explainer)
+- [ ] Tiny 38 px white captions on the chest just under the chin (split: lower part of the top half) — never at the top, never on the face, no box.
+- [ ] Title / wordmark / bars sit BEHIND the speaker (baked matte, clean edges) and stay readable; bars equal width, evenly spaced, anchored below the frame, none cut off; the arrow is whole, in front, above the head; no 3D objects or emoji anywhere — flat 2D pages, flat icons.
+- [ ] Split = orange 8 px seam + violet / B&W B-roll; cards scroll with outlined numerals; stock photos credited in CREDITS.txt (CC0 / CC-BY).
+- [ ] Only facts the client said on pages; quiet bed (16–19 dB under voice, or the client's requested gap), whooshes only on page cuts, end-card riser + hit, no word pops.
 Style I (Red Product Demo)
 - [ ] Big words: squeezed condensed caps, one line, hard cuts on every word (never animated), centre y ≈ 960; never over busy UI.
 - [ ] Small head captions 1–2 words, lowercase white, no box, no coloured words except the orange CTA keyword; handle on page scenes only.

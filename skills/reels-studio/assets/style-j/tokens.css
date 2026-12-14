@@ -1,0 +1,101 @@
+/* reels-studio · Style J "Studio Explainer" — design tokens (all scoped to .rsj)
+ * Frame 1080×1920, 30 fps. Numbers measured on the reference (teardowns/style-j/DgpabzLiu09.md §2–§5).
+ *
+ * FONTS (Google Fonts; cyrillic + cyrillic-ext → Uzbek ў қ ғ ҳ, Kazakh ә ғ қ ң ө ұ ү һ і; latin-ext → oʻ gʻ):
+ *   - sans = Inter Tight 400/500/600/800 — everything: tiny captions (500 42 px), headlines (800 112 px), page copy,
+ *            key words, labels, badge. The reference face is a Helvetica-Now-class grotesk; Inter Tight is the closest
+ *            Google face with full Uzbek/Kazakh Cyrillic (verified with the canvas fallback test in RSJ.ready()).
+ *   - baked "behind the head" headlines (scripts/behind_head.py) use Helvetica Neue Bold from macOS when present,
+ *     else Inter Tight 800 from the hyperframes font cache.
+ * The brand may replace --rsj-accent (orange) and --rsj-sans; paper, ink and the secondaries stay.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;400;500;600;700;800&display=block");
+
+.rsj {
+  /* ---------- type ---------- */
+  --rsj-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --rsj-cap: 38px;                 /* tiny caption (ref 34–40 px, cap ≈ 28 px) */
+  --rsj-cap-track: -0.01em;
+  --rsj-head: 112px;               /* headline over / behind the head */
+  --rsj-head-track: -0.02em;
+
+  /* ---------- colours (sampled) ---------- */
+  --rsj-paper: #FAF9F8;            /* white page */
+  --rsj-grid: rgba(0, 0, 0, .035); /* 60 px square grid on the paper */
+  --rsj-guide: rgba(0, 0, 0, .12); /* 1 px construction lines (Venn / meters pages) */
+  --rsj-ink: #3A3A3A;              /* page copy */
+  --rsj-ink-strong: #515151;       /* bold caps titles */
+  --rsj-muted: #9A9A9A;            /* "—Масалан" lead */
+  --rsj-accent: #EE6A2C;           /* key word orange (brand accent replaces it) */
+  --rsj-seam: #EB5311;             /* split seam */
+  --rsj-violet: #8D8DD3;
+  --rsj-yellow: #E8BC46;
+  --rsj-red: #D9473F;
+  --rsj-green: #38A169;
+  --rsj-white: #FFFFFF;
+  --rsj-cap-shadow: 0 1px 8px rgba(0, 0, 0, .38), 0 0 2px rgba(0, 0, 0, .25);
+  --rsj-ring: #F4F3F2;             /* neumorphic rings */
+  --rsj-badge-top: #24160F;
+  --rsj-badge-mid: #E8551B;
+  --rsj-badge-glow: #FF9A5A;
+}
+
+.rsj, .rsj * { box-sizing: border-box; }
+.rsj { font-family: var(--rsj-sans); -webkit-font-smoothing: antialiased; }
+
+/* ---------- pages ---------- */
+.rsj-page { position: absolute; inset: 0; overflow: hidden; background: var(--rsj-paper); }
+.rsj-page.black { background: #000; }
+.rsj-page .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.rsj-grid { position: absolute; inset: -120px; pointer-events: none;
+  background: linear-gradient(90deg, var(--rsj-grid) 1px, transparent 1px) 0 0 / 60px 60px,
+              linear-gradient(0deg, var(--rsj-grid) 1px, transparent 1px) 0 0 / 60px 60px; }
+.rsj-guide { position: absolute; background: var(--rsj-guide); }
+
+/* ---------- text ---------- */
+.rsj-words { position: absolute; white-space: nowrap; line-height: 1.07; }
+.rsj-words .ln { display: block; }
+.rsj-words .w { display: inline-block; will-change: transform, filter, opacity; }
+.rsj-head { color: #fff; font-weight: 800; font-size: var(--rsj-head); letter-spacing: var(--rsj-head-track);
+  text-shadow: 0 0 24px rgba(255, 255, 255, .22), 0 4px 24px rgba(0, 0, 0, .28); }
+.rsj-cap { position: absolute; left: 40px; right: 40px; height: 60px; display: flex; align-items: center;
+  justify-content: center; white-space: nowrap; color: #fff; font-weight: 500; font-size: var(--rsj-cap);
+  letter-spacing: var(--rsj-cap-track); text-shadow: var(--rsj-cap-shadow); line-height: 1; }
+.rsj-cap.left { justify-content: flex-start; }
+.rsj-cap span { display: inline-block; white-space: pre; }
+.rsj-key { color: var(--rsj-accent); }
+
+/* ---------- split ---------- */
+.rsj-split-panel { position: absolute; left: 0; right: 0; top: 954px; bottom: 0; }
+.rsj-split-panel .seam { position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--rsj-seam); z-index: 2; }
+.rsj-split-panel .body { position: absolute; left: 0; right: 0; top: 8px; bottom: 0; overflow: hidden; background: var(--rsj-paper); }
+
+/* ---------- rings ---------- */
+.rsj-ring { position: absolute; border-radius: 50%; background: var(--rsj-ring);
+  box-shadow: -14px -14px 30px rgba(255, 255, 255, .95), 16px 18px 38px rgba(0, 0, 0, .10), inset 0 0 0 1px rgba(0, 0, 0, .02); }
+.rsj-disc { position: absolute; border-radius: 50%; background: #FBFBFA; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .13), -10px -10px 24px rgba(255, 255, 255, .9); color: var(--rsj-accent);
+  font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; }
+
+/* ---------- cards / meters / venn ---------- */
+.rsj-card { position: absolute; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 18px 44px rgba(0, 0, 0, .12); }
+.rsj-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rsj-card .ttl { position: absolute; left: 30px; top: 24px; color: #fff; font-weight: 500; font-size: 36px; letter-spacing: -0.01em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
+.rsj-card .ttl b { font-weight: 800; letter-spacing: -0.03em; margin-right: 10px; }
+.rsj-card .num { position: absolute; right: 28px; bottom: 6px; font-weight: 300; font-size: 170px; line-height: 1; letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 3px var(--rsj-accent); }
+.rsj-meter { position: absolute; left: 0; }
+.rsj-meter .t { font-weight: 500; font-size: 66px; color: var(--rsj-ink); letter-spacing: -0.02em; white-space: nowrap; }
+.rsj-meter .u { height: 6px; border-radius: 3px; margin-top: 10px; transform-origin: 0 50%; }
+.rsj-meter .l { margin-top: 10px; font-weight: 600; font-size: 22px; letter-spacing: .06em; color: #8A8A8A; text-transform: uppercase; }
+.rsj-venn { position: absolute; border-radius: 50%; }
+
+/* ---------- CTA badge ---------- */
+.rsj-badge { position: absolute; border-radius: 50%; border: 6px solid #fff; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 90% at 50% 100%, var(--rsj-badge-glow) 0%, var(--rsj-badge-mid) 38%, #7A2A0C 70%, var(--rsj-badge-top) 100%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .35); color: #fff; font-weight: 800; letter-spacing: -0.03em; overflow: hidden; }
+.rsj-pill { position: absolute; background: #fff; color: #1E1E1E; border-radius: 999px;
+  padding: 10px 28px; font-weight: 600; font-size: 34px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.rsj-btn { position: absolute; background: var(--rsj-accent); color: #fff; border-radius: 999px;
+  padding: 7px 22px; font-weight: 600; font-size: 28px; white-space: nowrap; }
